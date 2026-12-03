@@ -1,8 +1,12 @@
 import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
+import 'package:medical_app/core/services/local_storage_service/shared_preferences.dart';
 import 'package:medical_app/feature/splash/splash_page.dart';
 
-void main() {
+import 'core/helper_functions/on_generate_routes.dart';
+
+void main() async {
+  await PrefsManager().init();
   runApp(
     DevicePreview(
       enabled: true,
@@ -19,6 +23,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       debugShowCheckedModeBanner: false,
+      onGenerateRoute: onGenerateRoutes,
       home: SplashPage(),
     );
   }
