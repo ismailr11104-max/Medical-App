@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:medical_app/feature/auth/presentation/screens/sign_in_view.dart';
 import 'package:medical_app/feature/onboarding/presentation/screens/onboarding_view.dart';
 
 Route<dynamic> onGenerateRoutes(RouteSettings settings) {
   switch (settings.name) {
     case OnboardingView.onboardingRouts:
       return MaterialPageRoute(builder: (context) => const OnboardingView());
+    case SignInView.signInRouts:
+      return MaterialPageRoute(builder: (context) => const SignInView());
     default:
       return MaterialPageRoute(builder: (context) => const Scaffold());
   }

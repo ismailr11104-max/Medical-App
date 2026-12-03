@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:medical_app/core/utils/app_colors.dart';
 import 'package:medical_app/core/utils/app_images.dart';
+import 'package:medical_app/feature/auth/presentation/screens/sign_in_view.dart';
+import 'package:medical_app/feature/onboarding/presentation/screens/onboarding_view.dart';
 
 import '../../core/services/local_storage_service/shared_preferences.dart';
 
@@ -16,6 +18,7 @@ class _SplashPageState extends State<SplashPage> {
   @override
   void initState() {
     super.initState();
+    executeNavigation();
   }
 
   @override
@@ -31,10 +34,14 @@ class _SplashPageState extends State<SplashPage> {
       if (!mounted) return;
       final bool isOnboardingSeen =
           PrefsManager().getBool('onboarding_seen') ?? false;
-      if (isOnboardingSeen) {
-        Navigator.pushReplacementNamed(context, '/login');
+      final bool isSignInSeen = PrefsManager().getBool('is_logged_in') ?? false;
+      if (!isOnboardingSeen) {
+        Navigator.of(context)
+            .pushReplacementNamed(OnboardingView.onboardingRouts);
+      } else if (!isSignInSeen) {
+        Navigator.of(context).pushReplacementNamed(SignInView.signInRouts);
       } else {
-        Navigator.pushReplacementNamed(context, '/onboarding');
+        //Navigator Route BottomNavigation
       }
     });
   }
