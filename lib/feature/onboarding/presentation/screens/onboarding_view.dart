@@ -4,7 +4,7 @@ import 'package:medical_app/core/utils/app_colors.dart';
 import 'package:medical_app/core/utils/app_text_styles.dart';
 import 'package:medical_app/feature/auth/presentation/screens/sign_in_view.dart';
 import 'package:medical_app/feature/onboarding/domain/onboarding_entity.dart';
-import 'package:medical_app/feature/onboarding/presentation/Widgets/onboarding_page_item.dart';
+import 'package:medical_app/feature/onboarding/presentation/widgets/onboarding_page_item.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class OnboardingView extends StatefulWidget {
