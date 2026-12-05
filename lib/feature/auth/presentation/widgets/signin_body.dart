@@ -7,7 +7,7 @@ import 'package:medical_app/core/widgets/custom_button.dart';
 import 'package:medical_app/core/widgets/custom_text_field.dart';
 import 'package:medical_app/feature/auth/presentation/cubit/sign_in_cubit/sign_in_cubit.dart';
 import 'package:medical_app/feature/auth/presentation/screens/sign_up_view.dart';
-import 'package:medical_app/feature/auth/presentation/widgets/dont_have_account.dart';
+import 'package:medical_app/feature/auth/presentation/widgets/auth_switch_row.dart';
 
 import 'or_divider.dart';
 import 'social_login_button.dart';
@@ -84,13 +84,15 @@ class _SignInBodyState extends State<SignInBody> {
             ),
             const SizedBox(height: 32),
             CustomButton(
-              text: 'Login',
+              text: 'Sign In',
               isLoading: widget.isLoading,
               onPressed: _onLoginPressed,
             ),
             const SizedBox(height: 24),
-            DontHaveAccountRow(
-              onSignUpTap: () {
+            AuthSwitchRow(
+              text: "Don't have an account? ",
+              actionText: 'Sign Up',
+              onTap: () {
                 Navigator.of(context).pushNamed(SignUpView.signUpRouts);
               },
             ),
