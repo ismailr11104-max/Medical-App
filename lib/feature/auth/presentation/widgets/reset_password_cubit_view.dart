@@ -33,17 +33,29 @@ class ResetPasswordCubitView extends StatelessWidget {
     }
   }
 
+  String _getAppBarTitle(ResetStep step) {
+    switch (step) {
+      case ResetStep.email:
+        return 'Forgot Password';
+      case ResetStep.otp:
+        return 'Verify Email';
+      case ResetStep.newPassword:
+        return 'Update Password';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: const CustomAppBar(title: ''),
-      body: BlocConsumer<PasswordResetCubit, PasswordResetState>(
-        listener: _handleState,
-        builder: (context, state) {
-          return ResetPasswordBody(state: state);
-        },
-      ),
+    return BlocConsumer<PasswordResetCubit, PasswordResetState>(
+      listener: _handleState,
+      builder: (context, state) {
+        final cubit = context.read<PasswordResetCubit>();
+        return Scaffold(
+          backgroundColor: Colors.white,
+          appBar: CustomAppBar(title: _getAppBarTitle(cubit.step)),
+          body: ResetPasswordBody(state: state),
+        );
+      },
     );
   }
 }
