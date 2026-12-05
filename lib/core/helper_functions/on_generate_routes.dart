@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:medical_app/feature/auth/presentation/screens/sign_in_view.dart';
+import 'package:medical_app/feature/auth/presentation/screens/sign_up_view.dart';
+import 'package:medical_app/feature/home/presentaion/screen/home_view.dart';
 import 'package:medical_app/feature/onboarding/presentation/screens/onboarding_view.dart';
 
 Route<dynamic> onGenerateRoutes(RouteSettings settings) {
@@ -8,6 +10,10 @@ Route<dynamic> onGenerateRoutes(RouteSettings settings) {
       return MaterialPageRoute(builder: (context) => const OnboardingView());
     case SignInView.signInRouts:
       return MaterialPageRoute(builder: (context) => const SignInView());
+    case SignUpView.signUpRouts:
+      return MaterialPageRoute(builder: (context) => const SignUpView());
+    case HomeView.homeRouts:
+      return MaterialPageRoute(builder: (context) => const HomeView());
     default:
       return MaterialPageRoute(builder: (context) => const Scaffold());
   }
