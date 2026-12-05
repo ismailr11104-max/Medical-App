@@ -18,12 +18,16 @@ class SignInRepositoryImpl implements SignInRepository {
     try {
       final user = await _dataSource.signIn(email: email, password: password);
       return Right(user);
+    } on NetworkException catch (e) {
+      return Left(NetworkFailure(e.message));
     } on AuthException catch (e) {
       return Left(AuthFailure(e.message));
     } on ServerException catch (e) {
       return Left(ServerFailure(e.message));
-    } catch (e) {
-      return Left(ServerFailure('Unexpected error: ${e.toString()}'));
+    } catch (_) {
+      return const Left(
+        ServerFailure('Something went wrong on our server. Please try again.'),
+      );
     }
   }
 }

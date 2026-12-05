@@ -1,6 +1,7 @@
 import 'package:medical_app/core/error/exceptions.dart';
 import 'package:medical_app/core/models/user_model.dart';
 import 'package:medical_app/core/services/network/auth_client.dart';
+import 'package:medical_app/feature/auth/data/error/auth_error_mapper.dart';
 
 import 'sign_in_data_source.dart';
 
@@ -21,13 +22,11 @@ class SignInDataSourceImpl implements SignInDataSource {
       );
 
       if (response.user == null) {
-        throw ServerException('No account found with this email address.');
+        throw AuthException('No account found with this email address.');
       }
       return UserModel.fromSupaBaseUser(response.user!);
-    } on AuthException {
-      rethrow;
     } catch (e) {
-      throw AuthException('Failed to sign in: ${e.toString()}');
+      throw AuthErrorMapper.map(e);
     }
   }
 }
