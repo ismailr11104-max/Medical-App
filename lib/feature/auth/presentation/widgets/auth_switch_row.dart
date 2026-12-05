@@ -2,10 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:medical_app/core/utils/app_colors.dart';
 import 'package:medical_app/core/utils/app_text_styles.dart';
 
-class DontHaveAccountRow extends StatelessWidget {
-  final VoidCallback onSignUpTap;
+class AuthSwitchRow extends StatelessWidget {
+  final String text;
+  final String actionText;
+  final VoidCallback onTap;
 
-  const DontHaveAccountRow({super.key, required this.onSignUpTap});
+  const AuthSwitchRow({
+    super.key,
+    required this.text,
+    required this.actionText,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -13,13 +20,15 @@ class DontHaveAccountRow extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Text(
-          "Don't have an account? ",
-          style: AppTextStyles.medium14.copyWith(color: Color(0xFF717784)),
+          text,
+          style: AppTextStyles.medium14.copyWith(
+            color: const Color(0xFF717784),
+          ),
         ),
         GestureDetector(
-          onTap: onSignUpTap,
+          onTap: onTap,
           child: Text(
-            'Sign Up',
+            actionText,
             style: AppTextStyles.semiBold14.copyWith(color: AppColors.primary),
           ),
         ),
