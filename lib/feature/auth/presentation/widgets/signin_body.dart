@@ -6,6 +6,7 @@ import 'package:medical_app/core/utils/app_validators.dart';
 import 'package:medical_app/core/widgets/custom_button.dart';
 import 'package:medical_app/core/widgets/custom_text_field.dart';
 import 'package:medical_app/feature/auth/presentation/cubit/sign_in_cubit/sign_in_cubit.dart';
+import 'package:medical_app/feature/auth/presentation/screens/reset_password_view.dart';
 import 'package:medical_app/feature/auth/presentation/screens/sign_up_view.dart';
 import 'package:medical_app/feature/auth/presentation/widgets/auth_switch_row.dart';
 
@@ -71,7 +72,10 @@ class _SignInBodyState extends State<SignInBody> {
             Align(
               alignment: Alignment.centerRight,
               child: GestureDetector(
-                onTap: () {},
+                onTap: () {
+                  Navigator.of(context)
+                      .pushNamed(ResetPasswordView.resetPasswordRoute);
+                },
                 child: const Text(
                   'Forgot Password?',
                   style: TextStyle(
