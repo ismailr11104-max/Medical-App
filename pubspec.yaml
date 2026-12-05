@@ -29,6 +29,8 @@ dependencies:
   flutter_dotenv: ^6.0.2
   get_it: ^9.3.0
   dartz: ^0.10.1
+  pinput: ^6.0.2
+
 
 dev_dependencies:
   flutter_test:

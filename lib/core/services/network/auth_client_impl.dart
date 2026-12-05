@@ -29,4 +29,28 @@ class AuthClientImpl implements AuthClient {
       data: {'name': name},
     );
   }
+
+  @override
+  Future<void> sendPasswordResetOtp({required String email}) async {
+    await _supabaseClient.resetPasswordForEmail(email);
+  }
+
+  @override
+  Future<AuthResponse> verifyPasswordResetOtp({
+    required String email,
+    required String otp,
+  }) async {
+    return await _supabaseClient.verifyOTP(
+      email: email,
+      token: otp,
+      type: OtpType.recovery,
+    );
+  }
+
+  @override
+  Future<UserResponse> updatePassword({required String newPassword}) async {
+    return await _supabaseClient.updateUser(
+      UserAttributes(password: newPassword),
+    );
+  }
 }
