@@ -53,4 +53,24 @@ class AuthClientImpl implements AuthClient {
       UserAttributes(password: newPassword),
     );
   }
+
+  @override
+  Future<AuthResponse> signInWithIdToken({
+    required OAuthProvider provider,
+    required String idToken,
+  }) async {
+    return await _supabaseClient.signInWithIdToken(
+      provider: provider,
+      idToken: idToken,
+    );
+  }
+
+  @override
+  Future<bool> signInWithOAuth(OAuthProvider provider, String callback) async {
+    return await _supabaseClient.signInWithOAuth(
+      provider,
+      redirectTo: callback,
+      authScreenLaunchMode: LaunchMode.externalApplication,
+    );
+  }
 }

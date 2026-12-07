@@ -6,6 +6,7 @@ import 'package:medical_app/core/utils/app_validators.dart';
 import 'package:medical_app/core/widgets/custom_button.dart';
 import 'package:medical_app/core/widgets/custom_text_field.dart';
 import 'package:medical_app/feature/auth/presentation/cubit/sign_in_cubit/sign_in_cubit.dart';
+import 'package:medical_app/feature/auth/presentation/cubit/social_cubit/social_auth_cubit.dart';
 import 'package:medical_app/feature/auth/presentation/screens/reset_password_view.dart';
 import 'package:medical_app/feature/auth/presentation/screens/sign_up_view.dart';
 import 'package:medical_app/feature/auth/presentation/widgets/auth_switch_row.dart';
@@ -106,13 +107,17 @@ class _SignInBodyState extends State<SignInBody> {
             SocialLoginButton(
               text: 'Sign in with Google',
               widget: SvgPicture.asset(AppImages.google),
-              onPressed: () {},
+              onPressed: () {
+                context.read<SocialAuthCubit>().signInWithGoogle();
+              },
             ),
             const SizedBox(height: 16),
             SocialLoginButton(
               text: 'Sign in with Facebook',
               widget: SvgPicture.asset(AppImages.facebook),
-              onPressed: () {},
+              onPressed: () {
+                context.read<SocialAuthCubit>().signInWithFacebook();
+              },
             ),
           ],
         ),

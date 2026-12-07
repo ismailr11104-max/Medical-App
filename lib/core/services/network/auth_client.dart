@@ -20,4 +20,11 @@ abstract class AuthClient {
   });
 
   Future<UserResponse> updatePassword({required String newPassword});
+
+  Future<AuthResponse> signInWithIdToken({
+    required OAuthProvider provider,
+    required String idToken,
+  });
+
+  Future<bool> signInWithOAuth(OAuthProvider provider, String callback);
 }
