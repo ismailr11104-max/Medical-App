@@ -27,6 +27,16 @@ import 'package:medical_app/feature/auth/presentation/cubit/password_reset/passw
 import 'package:medical_app/feature/auth/presentation/cubit/sign_in_cubit/sign_in_cubit.dart';
 import 'package:medical_app/feature/auth/presentation/cubit/sign_up_cubit/sign_up_cubit.dart';
 import 'package:medical_app/feature/auth/presentation/cubit/social_cubit/social_auth_cubit.dart';
+import 'package:medical_app/feature/doctors/data/datasources/doctor_remote_data_source.dart';
+import 'package:medical_app/feature/doctors/data/datasources/doctor_remote_data_source_impl.dart';
+import 'package:medical_app/feature/doctors/data/repo/doctor_repository_impl.dart';
+import 'package:medical_app/feature/doctors/domain/repo/doctor_repository.dart';
+import 'package:medical_app/feature/doctors/domain/usecase/get_doctor_by_id_usecase.dart';
+import 'package:medical_app/feature/doctors/domain/usecase/get_doctors_by_specialty_usecase.dart';
+import 'package:medical_app/feature/doctors/domain/usecase/get_doctors_usecase.dart';
+import 'package:medical_app/feature/doctors/domain/usecase/get_top_rated_doctors_usecase.dart';
+import 'package:medical_app/feature/doctors/domain/usecase/search_doctors_usecase.dart';
+import 'package:medical_app/feature/doctors/presentation/cubit/doctor_cubit.dart';
 import 'package:medical_app/feature/specialties/data/datasources/specialty_remote_data_source.dart';
 import 'package:medical_app/feature/specialties/data/datasources/specialty_remote_data_source_impl.dart';
 import 'package:medical_app/feature/specialties/data/repo/specialty_repository_impl.dart';
@@ -130,5 +140,41 @@ Future<void> serviceLocator() async {
 
   di.registerFactory<SpecialtyCubit>(
     () => SpecialtyCubit(di<GetSpecialtiesUseCase>()),
+  );
+
+  // Doctor
+  di.registerLazySingleton<DoctorRemoteDataSource>(
+    () => DoctorRemoteDataSourceImpl(di<DatabaseClient>()),
+  );
+
+  di.registerLazySingleton<DoctorRepository>(
+    () => DoctorRepositoryImpl(di<DoctorRemoteDataSource>()),
+  );
+  di.registerLazySingleton<GetDoctorsUseCase>(
+    () => GetDoctorsUseCase(di<DoctorRepository>()),
+  );
+
+  di.registerLazySingleton<GetDoctorsBySpecialtyUseCase>(
+    () => GetDoctorsBySpecialtyUseCase(di<DoctorRepository>()),
+  );
+
+  di.registerLazySingleton<GetDoctorByIdUseCase>(
+    () => GetDoctorByIdUseCase(di<DoctorRepository>()),
+  );
+
+  di.registerLazySingleton<SearchDoctorsUseCase>(
+    () => SearchDoctorsUseCase(di<DoctorRepository>()),
+  );
+  di.registerLazySingleton<GetTopRatedDoctorsUseCase>(
+    () => GetTopRatedDoctorsUseCase(di<DoctorRepository>()),
+  );
+  di.registerFactory<DoctorCubit>(
+    () => DoctorCubit(
+      di<GetDoctorsUseCase>(),
+      di<GetDoctorsBySpecialtyUseCase>(),
+      di<GetDoctorByIdUseCase>(),
+      di<SearchDoctorsUseCase>(),
+      di<GetTopRatedDoctorsUseCase>(),
+    ),
   );
 }
