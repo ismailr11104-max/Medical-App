@@ -27,13 +27,26 @@ import 'package:medical_app/feature/auth/presentation/cubit/password_reset/passw
 import 'package:medical_app/feature/auth/presentation/cubit/sign_in_cubit/sign_in_cubit.dart';
 import 'package:medical_app/feature/auth/presentation/cubit/sign_up_cubit/sign_up_cubit.dart';
 import 'package:medical_app/feature/auth/presentation/cubit/social_cubit/social_auth_cubit.dart';
+import 'package:medical_app/feature/specialties/data/datasources/specialty_remote_data_source.dart';
+import 'package:medical_app/feature/specialties/data/datasources/specialty_remote_data_source_impl.dart';
+import 'package:medical_app/feature/specialties/data/repo/specialty_repository_impl.dart';
+import 'package:medical_app/feature/specialties/domain/repo/specialty_repository.dart';
+import 'package:medical_app/feature/specialties/domain/usecase/get_specialties_usecase.dart';
+import 'package:medical_app/feature/specialties/presentation/cubit/specialty_cubit.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../services/network/database_client.dart';
+import '../services/network/database_client_impl.dart';
 
 final GetIt di = GetIt.instance;
 
 Future<void> serviceLocator() async {
   di.registerLazySingleton<AuthClient>(
     () => AuthClientImpl(Supabase.instance.client.auth),
+  );
+
+  di.registerLazySingleton<DatabaseClient>(
+    () => DatabaseClientImpl(Supabase.instance.client),
   );
 
   // Sign In
@@ -102,4 +115,20 @@ Future<void> serviceLocator() async {
   di.registerLazySingleton(() => SocialAuthUsecase(di<SocialAuthRepository>()));
 
   di.registerFactory(() => SocialAuthCubit(di<SocialAuthUsecase>()));
+
+  // medical_specialties
+
+  di.registerLazySingleton<SpecialtyRemoteDataSource>(
+    () => SpecialtyRemoteDataSourceImpl(di<DatabaseClient>()),
+  );
+  di.registerLazySingleton<SpecialtyRepository>(
+    () => SpecialtyRepositoryImpl(di<SpecialtyRemoteDataSource>()),
+  );
+  di.registerLazySingleton<GetSpecialtiesUseCase>(
+    () => GetSpecialtiesUseCase(di<SpecialtyRepository>()),
+  );
+
+  di.registerFactory<SpecialtyCubit>(
+    () => SpecialtyCubit(di<GetSpecialtiesUseCase>()),
+  );
 }
