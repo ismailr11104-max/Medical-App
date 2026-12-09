@@ -10,8 +10,62 @@ class DatabaseClientImpl implements DatabaseClient {
   Future<List<Map<String, dynamic>>> select(
     String table, {
     String columns = '*',
+    Map<String, dynamic> filters = const {},
   }) async {
-    final response = await _client.from(table).select(columns);
+    var request = _client.from(table).select(columns);
+
+    if (filters.isNotEmpty) {
+      filters.forEach((key, value) {
+        request = request.eq(key, value);
+      });
+    }
+    final response = await request;
+    return List<Map<String, dynamic>>.from(response);
+  }
+
+  @override
+  Future<List<Map<String, dynamic>>> search(
+    String table, {
+    required String column,
+    required String query,
+    String columns = '*',
+  }) async {
+    final response = await _client
+        .from(table)
+        .select(columns)
+        .ilike(column, '%$query%')
+        .order('created_at', ascending: false);
+
+    return List<Map<String, dynamic>>.from(response);
+  }
+
+  @override
+  Future<Map<String, dynamic>?> selectById(
+    String table, {
+    required Object id,
+    String idColumn = 'id',
+    String columns = '*',
+  }) async {
+    final response = await _client
+        .from(table)
+        .select(columns)
+        .eq('id', id)
+        .maybeSingle();
+    return response;
+  }
+
+  @override
+  Future<List<Map<String, dynamic>>> selectTopRated(
+    String table, {
+    String columns = '*',
+    int limit = 10,
+  }) async {
+    final response = await _client
+        .from(table)
+        .select(columns)
+        .order('rating', ascending: false)
+        .limit(limit);
+
     return List<Map<String, dynamic>>.from(response);
   }
 }
