@@ -13,8 +13,12 @@ class SpecialtyCubit extends Cubit<SpecialtyState> {
     final result = await _getSpecialtiesUseCase();
 
     result.fold(
-      (failure) => emit(SpecialtyError(failure.message)),
-      (specialties) => emit(SpecialtySuccess(specialties)),
+      (failure) {
+        emit(SpecialtyError(failure.message));
+      },
+      (specialties) {
+        emit(SpecialtySuccess(specialties));
+      },
     );
   }
 }
