@@ -8,19 +8,15 @@ class SpecialtyCubit extends Cubit<SpecialtyState> {
   SpecialtyCubit(this._getSpecialtiesUseCase) : super(const SpecialtyInitial());
 
   Future<void> getSpecialties() async {
-    print('getSpecialties started');
-
     emit(const SpecialtyLoading());
 
     final result = await _getSpecialtiesUseCase();
 
     result.fold(
       (failure) {
-        print('Specialty Error: ${failure.message}');
         emit(SpecialtyError(failure.message));
       },
       (specialties) {
-        print('Specialties Count: ${specialties.length}');
         emit(SpecialtySuccess(specialties));
       },
     );

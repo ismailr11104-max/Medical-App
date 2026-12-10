@@ -5,8 +5,9 @@ import '../../../../core/utils/app_text_styles.dart';
 
 class CustomSearchField extends StatelessWidget {
   final ValueChanged<String>? onChanged;
+  final String hintText;
 
-  const CustomSearchField({super.key, this.onChanged});
+  const CustomSearchField({super.key, this.onChanged, required this.hintText});
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +15,7 @@ class CustomSearchField extends StatelessWidget {
       onChanged: onChanged,
       style: AppTextStyles.regular13,
       decoration: InputDecoration(
-        hintText: 'Search doctor, drugs, articles...',
+        hintText: hintText,
         hintStyle: AppTextStyles.regular12.copyWith(
           color: AppColors.textSecondary,
         ),

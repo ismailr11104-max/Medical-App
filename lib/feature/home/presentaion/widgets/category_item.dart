@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:medical_app/core/widgets/custom_network_image.dart';
 
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_text_styles.dart';
@@ -24,13 +24,14 @@ class CategoryItem extends StatelessWidget {
       child: Column(
         children: [
           Container(
-            width: 60,
-            height: 55,
+            width: 56,
+            height: 56,
+            alignment: Alignment.center,
             decoration: BoxDecoration(
               color: AppColors.surface,
               borderRadius: BorderRadius.circular(16),
             ),
-            child: SvgPicture.network(image, width: 24, height: 24),
+            child: CustomNetworkImage(imageUrl: image, width: 24, height: 24),
           ),
           const SizedBox(height: 9),
           Text(
