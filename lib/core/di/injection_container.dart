@@ -176,7 +176,6 @@ Future<void> serviceLocator() async {
       di<GetDoctorsUseCase>(),
       di<GetDoctorsBySpecialtyUseCase>(),
       di<GetDoctorByIdUseCase>(),
-      di<SearchDoctorsUseCase>(),
     ),
   );
 }
