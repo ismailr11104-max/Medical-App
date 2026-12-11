@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:medical_app/core/widgets/custom_network_image.dart';
 
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_text_styles.dart';
@@ -40,16 +41,20 @@ class DoctorCard extends StatelessWidget {
               child: CircleAvatar(
                 radius: 34,
                 backgroundColor: AppColors.lightPrimary,
-                backgroundImage: imageUrl != null
-                    ? NetworkImage(imageUrl!)
-                    : null,
-                child: imageUrl == null
-                    ? const Icon(
+                child: imageUrl != null && imageUrl!.isNotEmpty
+                    ? ClipOval(
+                        child: CustomNetworkImage(
+                          imageUrl: imageUrl!,
+                          width: 68,
+                          height: 68,
+                          fit: BoxFit.cover,
+                        ),
+                      )
+                    : const Icon(
                         Icons.person,
                         size: 35,
                         color: AppColors.primary,
-                      )
-                    : null,
+                      ),
               ),
             ),
             const SizedBox(height: 12),
