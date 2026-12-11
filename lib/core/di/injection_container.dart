@@ -38,6 +38,7 @@ import 'package:medical_app/feature/doctors/domain/usecase/get_top_rated_doctors
 import 'package:medical_app/feature/doctors/domain/usecase/search_doctors_usecase.dart';
 import 'package:medical_app/feature/doctors/presentation/cubit/cubit_top_doctor/top_doctor_cubit.dart';
 import 'package:medical_app/feature/doctors/presentation/cubit/doctor_cubit.dart';
+import 'package:medical_app/feature/doctors/presentation/cubit/search_doctor_cubit/search_doctor_cubit.dart';
 import 'package:medical_app/feature/specialties/data/datasources/specialty_remote_data_source.dart';
 import 'package:medical_app/feature/specialties/data/datasources/specialty_remote_data_source_impl.dart';
 import 'package:medical_app/feature/specialties/data/repo/specialty_repository_impl.dart';
@@ -169,8 +170,8 @@ Future<void> serviceLocator() async {
   di.registerLazySingleton<GetTopRatedDoctorsUseCase>(
     () => GetTopRatedDoctorsUseCase(di<DoctorRepository>()),
   );
-
   di.registerFactory(() => TopDoctorCubit(di()));
+  di.registerFactory(() => SearchDoctorCubit(di()));
   di.registerFactory<DoctorCubit>(
     () => DoctorCubit(
       di<GetDoctorsUseCase>(),
