@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:medical_app/feature/doctors/domain/entities/doctor_entity.dart';
+import 'package:medical_app/core/entities/doctor_entity.dart';
 import 'package:medical_app/feature/doctors/domain/usecase/search_doctors_usecase.dart';
 
 part 'search_doctor_state.dart';
