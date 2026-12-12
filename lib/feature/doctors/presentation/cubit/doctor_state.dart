@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:medical_app/feature/doctors/domain/entities/doctor_entity.dart';
+import 'package:medical_app/core/entities/doctor_entity.dart';
 
 sealed class DoctorState extends Equatable {
   const DoctorState();

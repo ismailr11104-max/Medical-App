@@ -49,8 +49,9 @@ class DatabaseClientImpl implements DatabaseClient {
     final response = await _client
         .from(table)
         .select(columns)
-        .eq('id', id)
+        .eq(idColumn, id)
         .maybeSingle();
+
     return response;
   }
 

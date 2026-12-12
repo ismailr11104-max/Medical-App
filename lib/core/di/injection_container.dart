@@ -27,6 +27,12 @@ import 'package:medical_app/feature/auth/presentation/cubit/password_reset/passw
 import 'package:medical_app/feature/auth/presentation/cubit/sign_in_cubit/sign_in_cubit.dart';
 import 'package:medical_app/feature/auth/presentation/cubit/sign_up_cubit/sign_up_cubit.dart';
 import 'package:medical_app/feature/auth/presentation/cubit/social_cubit/social_auth_cubit.dart';
+import 'package:medical_app/feature/doctor_details/data/datasources/doctor_details_remote_data_source.dart';
+import 'package:medical_app/feature/doctor_details/data/datasources/doctor_details_remote_data_source_impl.dart';
+import 'package:medical_app/feature/doctor_details/data/repo/doctor_details_repository_impl.dart';
+import 'package:medical_app/feature/doctor_details/domain/repo/doctor_details_repository.dart';
+import 'package:medical_app/feature/doctor_details/domain/usecase/get_doctor_details.dart';
+import 'package:medical_app/feature/doctor_details/presentation/cubit/doctor_details_cubit.dart';
 import 'package:medical_app/feature/doctors/data/datasources/doctor_remote_data_source.dart';
 import 'package:medical_app/feature/doctors/data/datasources/doctor_remote_data_source_impl.dart';
 import 'package:medical_app/feature/doctors/data/repo/doctor_repository_impl.dart';
@@ -178,5 +184,23 @@ Future<void> serviceLocator() async {
       di<GetDoctorsBySpecialtyUseCase>(),
       di<GetDoctorByIdUseCase>(),
     ),
+  );
+
+  // Doctor Details
+
+  di.registerLazySingleton<DoctorDetailsRemoteDataSource>(
+    () => DoctorDetailsRemoteDataSourceImpl(di<DatabaseClient>()),
+  );
+
+  di.registerLazySingleton<DoctorDetailsRepository>(
+    () => DoctorDetailsRepositoryImpl(di<DoctorDetailsRemoteDataSource>()),
+  );
+
+  di.registerLazySingleton<GetDoctorDetailsUseCase>(
+    () => GetDoctorDetailsUseCase(di<DoctorDetailsRepository>()),
+  );
+
+  di.registerFactory<DoctorDetailsCubit>(
+    () => DoctorDetailsCubit(di<GetDoctorDetailsUseCase>()),
   );
 }
