@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:medical_app/feature/doctor_details/presentation/screens/doctor_details_view.dart';
 
 import 'doctor_list_card.dart';
 
@@ -17,6 +18,12 @@ class DoctorListView extends StatelessWidget {
       itemBuilder: (context, index) {
         final doctor = doctors[index];
         return DoctorListCard(
+          onTap: () {
+            Navigator.of(context).pushNamed(
+              DoctorDetailsView.doctorDetailsRouts,
+              arguments: doctor.id,
+            );
+          },
           name: doctor.fullName,
           specialty: doctor.jobTitle ?? '',
           rating: doctor.rating?.toString() ?? '0',

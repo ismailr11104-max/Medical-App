@@ -1,4 +1,4 @@
-import 'package:medical_app/feature/doctors/domain/entities/doctor_entity.dart';
+import 'package:medical_app/core/entities/doctor_entity.dart';
 
 class DoctorModel extends DoctorEntity {
   const DoctorModel({

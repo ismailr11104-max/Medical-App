@@ -1,9 +1,9 @@
 import 'package:dartz/dartz.dart';
+import 'package:medical_app/core/entities/doctor_entity.dart';
 import 'package:medical_app/core/error/error_handler.dart';
 import 'package:medical_app/core/error/failures.dart';
+import 'package:medical_app/core/models/doctor_model.dart';
 import 'package:medical_app/feature/doctors/data/datasources/doctor_remote_data_source.dart';
-import 'package:medical_app/feature/doctors/data/model/doctor_model.dart';
-import 'package:medical_app/feature/doctors/domain/entities/doctor_entity.dart';
 import 'package:medical_app/feature/doctors/domain/repo/doctor_repository.dart';
 
 class DoctorRepositoryImpl implements DoctorRepository {
