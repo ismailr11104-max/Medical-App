@@ -1,3 +1,4 @@
+import 'package:medical_app/core/error/exceptions.dart';
 import 'package:medical_app/core/services/network/database_client.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -68,5 +69,19 @@ class DatabaseClientImpl implements DatabaseClient {
         .limit(limit);
 
     return List<Map<String, dynamic>>.from(response);
+  }
+
+  @override
+  Future<Map<String, dynamic>> insert(
+    String table, {
+    required Map<String, dynamic> data,
+  }) async {
+    try {
+      final response = await _client.from(table).insert(data).select().single();
+
+      return response;
+    } catch (e) {
+      throw ServerException(e.toString());
+    }
   }
 }
