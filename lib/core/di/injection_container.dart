@@ -3,6 +3,8 @@ import 'package:medical_app/core/services/network/auth_client.dart';
 import 'package:medical_app/core/services/network/auth_client_impl.dart';
 import 'package:medical_app/feature/auth/data/data_source/password_reset_data_source.dart';
 import 'package:medical_app/feature/auth/data/data_source/password_reset_data_source_impl.dart';
+import 'package:medical_app/feature/auth/data/data_source/session_data_source.dart';
+import 'package:medical_app/feature/auth/data/data_source/session_data_source_impl.dart';
 import 'package:medical_app/feature/auth/data/data_source/sign_in_data_source.dart';
 import 'package:medical_app/feature/auth/data/data_source/sign_in_data_source_impl.dart';
 import 'package:medical_app/feature/auth/data/data_source/sign_up_data_source.dart';
@@ -120,6 +122,11 @@ Future<void> serviceLocator() async {
       di<VerifyResetOtpUseCase>(),
       di<UpdatePasswordUseCase>(),
     ),
+  );
+
+  // Session Auth
+  di.registerLazySingleton<SessionDataSource>(
+    () => SessionDataSourceImpl(di()),
   );
   // Social Auth
   di.registerLazySingleton<SocialAuthDatasource>(
