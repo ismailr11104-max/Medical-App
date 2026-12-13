@@ -1,6 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:medical_app/core/enums/response_status.dart';
-import 'package:medical_app/feature/auth/domain/use_cases/session_usecases.dart';
 import 'package:medical_app/feature/booking/domain/entities/appointment_entity.dart';
 import 'package:medical_app/feature/booking/domain/usecase/create_appointment_usecase.dart';
 import 'package:medical_app/feature/booking/domain/usecase/get_booked_times_usecase.dart';
