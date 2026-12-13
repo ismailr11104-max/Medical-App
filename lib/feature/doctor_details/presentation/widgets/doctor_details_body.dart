@@ -12,6 +12,7 @@ class DoctorDetailsBody extends StatelessWidget {
 
   final DateTime selectedDate;
   final String? selectedTime;
+  final List<String> bookedTimes;
 
   final ValueChanged<DateTime> onDateSelected;
   final ValueChanged<String> onTimeSelected;
@@ -23,6 +24,7 @@ class DoctorDetailsBody extends StatelessWidget {
     required this.doctor,
     required this.selectedDate,
     required this.selectedTime,
+    required this.bookedTimes,
     required this.onDateSelected,
     required this.onTimeSelected,
     required this.onBookAppointment,
@@ -52,9 +54,9 @@ class DoctorDetailsBody extends StatelessWidget {
                 const SizedBox(height: 28),
                 DoctorTimeSelector(
                   selectedTime: selectedTime,
+                  bookedTimes: bookedTimes,
                   onTimeSelected: onTimeSelected,
                 ),
-
                 const SizedBox(height: 24),
               ],
             ),

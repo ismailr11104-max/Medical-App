@@ -1,6 +1,7 @@
 import 'package:medical_app/core/constants/table_names.dart';
 import 'package:medical_app/core/error/exceptions.dart';
 import 'package:medical_app/core/services/network/database_client.dart';
+import 'package:medical_app/core/utils/date_formatter.dart';
 import 'package:medical_app/feature/booking/data/datasources/booking_remote_data_source.dart';
 import 'package:medical_app/feature/booking/data/model/appointment_model.dart';
 
@@ -22,10 +23,7 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
         data: {
           'doctor_id': doctorId,
           'patient_id': patientId,
-          'appointment_date':
-              '${appointmentDate.year.toString().padLeft(4, '0')}-'
-              '${appointmentDate.month.toString().padLeft(2, '0')}-'
-              '${appointmentDate.day.toString().padLeft(2, '0')}',
+          'appointment_date': DateFormatter.toDateOnly(appointmentDate),
           'appointment_time': appointmentTime,
           'status': 'pending',
         },

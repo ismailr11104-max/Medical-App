@@ -10,28 +10,37 @@ import 'package:medical_app/feature/auth/data/data_source/sign_up_data_source_im
 import 'package:medical_app/feature/auth/data/data_source/social_auth_datasource.dart';
 import 'package:medical_app/feature/auth/data/data_source/social_auth_datasource_impl.dart';
 import 'package:medical_app/feature/auth/data/repo/password_reset_repository_impl.dart';
+import 'package:medical_app/feature/auth/data/repo/session_repository_impl.dart';
 import 'package:medical_app/feature/auth/data/repo/sign_in_repository_impl.dart';
 import 'package:medical_app/feature/auth/data/repo/sign_up_repository_impl.dart';
 import 'package:medical_app/feature/auth/data/repo/social_auth_repository_impl.dart';
 import 'package:medical_app/feature/auth/domain/repo/password_reset_repository.dart';
+import 'package:medical_app/feature/auth/domain/repo/session_repository.dart';
 import 'package:medical_app/feature/auth/domain/repo/sign_in_repository.dart';
 import 'package:medical_app/feature/auth/domain/repo/sign_up_repository.dart';
 import 'package:medical_app/feature/auth/domain/repo/social_auth_repository.dart';
 import 'package:medical_app/feature/auth/domain/use_cases/send_reset_otp_use_case.dart';
+import 'package:medical_app/feature/auth/domain/use_cases/session_usecases.dart';
 import 'package:medical_app/feature/auth/domain/use_cases/sign_in_use_case.dart';
 import 'package:medical_app/feature/auth/domain/use_cases/sign_up_use_case.dart';
 import 'package:medical_app/feature/auth/domain/use_cases/social_auth_usecase.dart';
 import 'package:medical_app/feature/auth/domain/use_cases/update_password_use_case.dart';
 import 'package:medical_app/feature/auth/domain/use_cases/verify_reset_otp_use_case.dart';
 import 'package:medical_app/feature/auth/presentation/cubit/password_reset/password_reset_cubit.dart';
+import 'package:medical_app/feature/auth/presentation/cubit/session_auth/session_cubit.dart';
 import 'package:medical_app/feature/auth/presentation/cubit/sign_in_cubit/sign_in_cubit.dart';
 import 'package:medical_app/feature/auth/presentation/cubit/sign_up_cubit/sign_up_cubit.dart';
 import 'package:medical_app/feature/auth/presentation/cubit/social_cubit/social_auth_cubit.dart';
+import 'package:medical_app/feature/booking/data/datasources/booked_times_remote_data_source.dart';
+import 'package:medical_app/feature/booking/data/datasources/booked_times_remote_data_source_impl.dart';
 import 'package:medical_app/feature/booking/data/datasources/booking_remote_data_source.dart';
 import 'package:medical_app/feature/booking/data/datasources/booking_remote_data_source_impl.dart';
+import 'package:medical_app/feature/booking/data/repo/booked_times_repository_impl.dart';
 import 'package:medical_app/feature/booking/data/repo/booking_repository_impl.dart';
+import 'package:medical_app/feature/booking/domain/repo/booked_times_repository.dart';
 import 'package:medical_app/feature/booking/domain/repo/booking_repository.dart';
 import 'package:medical_app/feature/booking/domain/usecase/create_appointment_usecase.dart';
+import 'package:medical_app/feature/booking/domain/usecase/get_booked_times_usecase.dart';
 import 'package:medical_app/feature/booking/presentation/cubit/booking_cubit.dart';
 import 'package:medical_app/feature/doctor_details/data/datasources/doctor_details_remote_data_source.dart';
 import 'package:medical_app/feature/doctor_details/data/datasources/doctor_details_remote_data_source_impl.dart';
@@ -127,7 +136,33 @@ Future<void> serviceLocator() async {
       di<UpdatePasswordUseCase>(),
     ),
   );
+<<<<<<< Updated upstream
   // Social Auth
+=======
+
+  // Session Auth
+  di.registerLazySingleton<SessionDataSource>(
+    () => SessionDataSourceImpl(di()),
+  );
+
+  di.registerLazySingleton<SessionRepository>(
+    () => SessionRepositoryImpl(di()),
+  );
+
+  di.registerLazySingleton(() => GetCurrentUserUseCase(di()));
+
+  di.registerLazySingleton(() => GetCurrentUserIdUseCase(di()));
+
+  di.registerLazySingleton(() => SignOutUseCase(di()));
+
+  di.registerFactory(
+    () => SessionCubit(
+      getCurrentUserUseCase: di(),
+      getCurrentUserIdUseCase: di(),
+      signOutUseCase: di(),
+    ),
+  );
+>>>>>>> Stashed changes
   di.registerLazySingleton<SocialAuthDatasource>(
     () => SocialAuthDatasourceImpl(di<AuthClient>()),
   );
@@ -212,6 +247,7 @@ Future<void> serviceLocator() async {
 
   // Booking
 
+  // Create Appointment
   di.registerLazySingleton<BookingRemoteDataSource>(
     () => BookingRemoteDataSourceImpl(di<DatabaseClient>()),
   );
@@ -224,7 +260,25 @@ Future<void> serviceLocator() async {
     () => CreateAppointmentUseCase(di<BookingRepository>()),
   );
 
+  // Get Booked Times
+  di.registerLazySingleton<BookedTimesRemoteDataSource>(
+    () => BookedTimesRemoteDataSourceImpl(di<DatabaseClient>()),
+  );
+
+  di.registerLazySingleton<BookedTimesRepository>(
+    () => BookedTimesRepositoryImpl(di<BookedTimesRemoteDataSource>()),
+  );
+
+  di.registerLazySingleton<GetBookedTimesUseCase>(
+    () => GetBookedTimesUseCase(di<BookedTimesRepository>()),
+  );
+
+  // Booking Cubit
   di.registerFactory<BookingCubit>(
-    () => BookingCubit(di<CreateAppointmentUseCase>()),
+    () => BookingCubit(
+      di<CreateAppointmentUseCase>(),
+      di<GetCurrentUserIdUseCase>(),
+      di<GetBookedTimesUseCase>(),
+    ),
   );
 }
