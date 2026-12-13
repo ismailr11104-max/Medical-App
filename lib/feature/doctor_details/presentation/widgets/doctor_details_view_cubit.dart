@@ -7,7 +7,7 @@ import 'doctor_details_body.dart';
 class DoctorDetailsViewCubit extends StatelessWidget {
   final DateTime selectedDate;
   final String? selectedTime;
-
+  final List<String> bookedTimes;
   final ValueChanged<DateTime> onDateSelected;
   final ValueChanged<String> onTimeSelected;
 
@@ -20,6 +20,7 @@ class DoctorDetailsViewCubit extends StatelessWidget {
     required this.onDateSelected,
     required this.onTimeSelected,
     required this.onBookAppointment,
+    required this.bookedTimes,
   });
 
   @override
@@ -44,6 +45,7 @@ class DoctorDetailsViewCubit extends StatelessWidget {
             onDateSelected: onDateSelected,
             onTimeSelected: onTimeSelected,
             onBookAppointment: onBookAppointment,
+            bookedTimes: bookedTimes,
           );
         }
 

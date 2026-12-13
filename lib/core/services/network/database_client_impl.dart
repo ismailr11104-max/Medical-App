@@ -84,4 +84,14 @@ class DatabaseClientImpl implements DatabaseClient {
       throw ServerException(e.toString());
     }
   }
+
+  @override
+  Future<List<Map<String, dynamic>>> rpc(
+    String functionName, {
+    Map<String, dynamic> params = const {},
+  }) async {
+    final response = await _client.rpc(functionName, params: params);
+
+    return List<Map<String, dynamic>>.from(response);
+  }
 }

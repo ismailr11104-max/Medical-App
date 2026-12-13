@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:medical_app/core/di/injection_container.dart';
+import 'package:medical_app/core/enums/response_status.dart';
 import 'package:medical_app/core/widgets/custom_app_bar.dart';
 import 'package:medical_app/feature/booking/presentation/cubit/booking_cubit.dart';
 import 'package:medical_app/feature/doctor_details/presentation/cubit/doctor_details_cubit.dart';
 import 'package:medical_app/feature/doctor_details/presentation/widgets/doctor_details_view_cubit.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
-class DoctorDetailsView extends StatefulWidget {
+class DoctorDetailsView extends StatelessWidget {
   final String doctorId;
 
   const DoctorDetailsView({super.key, required this.doctorId});
@@ -15,66 +15,27 @@ class DoctorDetailsView extends StatefulWidget {
   static const String doctorDetailsRouts = 'doctor_details';
 
   @override
-  State<DoctorDetailsView> createState() => _DoctorDetailsViewState();
-}
-
-class _DoctorDetailsViewState extends State<DoctorDetailsView> {
-  DateTime selectedDate = DateTime.now();
-  String? selectedTime;
-
-  void _onDateSelected(DateTime date) {
-    setState(() {
-      selectedDate = date;
-      selectedTime = null;
-    });
-  }
-
-  void _onTimeSelected(String time) {
-    setState(() {
-      selectedTime = time;
-    });
-  }
-
-  void _bookAppointment(BuildContext providerContext) {
-    if (selectedTime == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please select an appointment time')),
-      );
-      return;
-    }
-
-    final patientId = Supabase.instance.client.auth.currentUser?.id;
-
-    if (patientId == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please sign in to book an appointment')),
-      );
-      return;
-    }
-
-    providerContext.read<BookingCubit>().createAppointment(
-      doctorId: widget.doctorId,
-      patientId: patientId,
-      appointmentDate: selectedDate,
-      appointmentTime: selectedTime!,
-    );
-  }
-
-  @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
         BlocProvider(
-          create: (_) =>
-              di<DoctorDetailsCubit>()..getDoctorDetails(widget.doctorId),
+          create: (_) => di<DoctorDetailsCubit>()..getDoctorDetails(doctorId),
         ),
-        BlocProvider(create: (_) => di<BookingCubit>()),
+        BlocProvider(
+          create: (_) => di<BookingCubit>()
+            ..getBookedTimes(
+              doctorId: doctorId,
+              appointmentDate: DateTime.now(),
+            ),
+        ),
       ],
       child: Builder(
-        builder: (providerContext) {
+        builder: (context) {
           return BlocListener<BookingCubit, BookingState>(
+            listenWhen: (previous, current) =>
+                previous.status != current.status,
             listener: (context, state) {
-              if (state is BookingSuccess) {
+              if (state.status == ResponseStatus.success) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
                     content: Text('Appointment booked successfully'),
@@ -83,10 +44,10 @@ class _DoctorDetailsViewState extends State<DoctorDetailsView> {
                 );
               }
 
-              if (state is BookingError) {
+              if (state.status == ResponseStatus.error) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text(state.message),
+                    content: Text(state.message ?? 'Something went wrong'),
                     backgroundColor: Colors.red,
                   ),
                 );
@@ -95,13 +56,25 @@ class _DoctorDetailsViewState extends State<DoctorDetailsView> {
             child: Scaffold(
               backgroundColor: Colors.white,
               appBar: const CustomAppBar(title: 'Doctor Detail'),
-              body: DoctorDetailsViewCubit(
-                selectedDate: selectedDate,
-                selectedTime: selectedTime,
-                onDateSelected: _onDateSelected,
-                onTimeSelected: _onTimeSelected,
-                onBookAppointment: () {
-                  _bookAppointment(providerContext);
+              body: BlocBuilder<BookingCubit, BookingState>(
+                builder: (context, state) {
+                  return DoctorDetailsViewCubit(
+                    selectedDate: state.selectedDate,
+                    selectedTime: state.selectedTime,
+                    bookedTimes: state.bookedTimes,
+                    onDateSelected: (date) {
+                      context.read<BookingCubit>().selectDate(
+                        date: date,
+                        doctorId: doctorId,
+                      );
+                    },
+                    onTimeSelected: context.read<BookingCubit>().selectTime,
+                    onBookAppointment: () {
+                      context.read<BookingCubit>().createAppointment(
+                        doctorId: doctorId,
+                      );
+                    },
+                  );
                 },
               ),
             ),

@@ -1,3 +1,4 @@
+
 import 'package:get_it/get_it.dart';
 import 'package:medical_app/core/services/network/auth_client.dart';
 import 'package:medical_app/core/services/network/auth_client_impl.dart';
@@ -12,28 +13,37 @@ import 'package:medical_app/feature/auth/data/data_source/sign_up_data_source_im
 import 'package:medical_app/feature/auth/data/data_source/social_auth_datasource.dart';
 import 'package:medical_app/feature/auth/data/data_source/social_auth_datasource_impl.dart';
 import 'package:medical_app/feature/auth/data/repo/password_reset_repository_impl.dart';
+import 'package:medical_app/feature/auth/data/repo/session_repository_impl.dart';
 import 'package:medical_app/feature/auth/data/repo/sign_in_repository_impl.dart';
 import 'package:medical_app/feature/auth/data/repo/sign_up_repository_impl.dart';
 import 'package:medical_app/feature/auth/data/repo/social_auth_repository_impl.dart';
 import 'package:medical_app/feature/auth/domain/repo/password_reset_repository.dart';
+import 'package:medical_app/feature/auth/domain/repo/session_repository.dart';
 import 'package:medical_app/feature/auth/domain/repo/sign_in_repository.dart';
 import 'package:medical_app/feature/auth/domain/repo/sign_up_repository.dart';
 import 'package:medical_app/feature/auth/domain/repo/social_auth_repository.dart';
 import 'package:medical_app/feature/auth/domain/use_cases/send_reset_otp_use_case.dart';
+import 'package:medical_app/feature/auth/domain/use_cases/session_usecases.dart';
 import 'package:medical_app/feature/auth/domain/use_cases/sign_in_use_case.dart';
 import 'package:medical_app/feature/auth/domain/use_cases/sign_up_use_case.dart';
 import 'package:medical_app/feature/auth/domain/use_cases/social_auth_usecase.dart';
 import 'package:medical_app/feature/auth/domain/use_cases/update_password_use_case.dart';
 import 'package:medical_app/feature/auth/domain/use_cases/verify_reset_otp_use_case.dart';
 import 'package:medical_app/feature/auth/presentation/cubit/password_reset/password_reset_cubit.dart';
+import 'package:medical_app/feature/auth/presentation/cubit/session_auth/session_cubit.dart';
 import 'package:medical_app/feature/auth/presentation/cubit/sign_in_cubit/sign_in_cubit.dart';
 import 'package:medical_app/feature/auth/presentation/cubit/sign_up_cubit/sign_up_cubit.dart';
 import 'package:medical_app/feature/auth/presentation/cubit/social_cubit/social_auth_cubit.dart';
+import 'package:medical_app/feature/booking/data/datasources/booked_times_remote_data_source.dart';
+import 'package:medical_app/feature/booking/data/datasources/booked_times_remote_data_source_impl.dart';
 import 'package:medical_app/feature/booking/data/datasources/booking_remote_data_source.dart';
 import 'package:medical_app/feature/booking/data/datasources/booking_remote_data_source_impl.dart';
+import 'package:medical_app/feature/booking/data/repo/booked_times_repository_impl.dart';
 import 'package:medical_app/feature/booking/data/repo/booking_repository_impl.dart';
+import 'package:medical_app/feature/booking/domain/repo/booked_times_repository.dart';
 import 'package:medical_app/feature/booking/domain/repo/booking_repository.dart';
 import 'package:medical_app/feature/booking/domain/usecase/create_appointment_usecase.dart';
+import 'package:medical_app/feature/booking/domain/usecase/get_booked_times_usecase.dart';
 import 'package:medical_app/feature/booking/presentation/cubit/booking_cubit.dart';
 import 'package:medical_app/feature/doctor_details/data/datasources/doctor_details_remote_data_source.dart';
 import 'package:medical_app/feature/doctor_details/data/datasources/doctor_details_remote_data_source_impl.dart';
@@ -67,6 +77,7 @@ import '../services/network/database_client_impl.dart';
 final GetIt di = GetIt.instance;
 
 Future<void> serviceLocator() async {
+  // Clients
   di.registerLazySingleton<AuthClient>(
     () => AuthClientImpl(Supabase.instance.client.auth),
   );
@@ -84,9 +95,13 @@ Future<void> serviceLocator() async {
     () => SignInRepositoryImpl(di<SignInDataSource>()),
   );
 
-  di.registerLazySingleton(() => SignInUseCase(di<SignInRepository>()));
+  di.registerLazySingleton(
+    () => SignInUseCase(di<SignInRepository>()),
+  );
 
-  di.registerFactory(() => SignInCubit(di<SignInUseCase>()));
+  di.registerFactory(
+    () => SignInCubit(di<SignInUseCase>()),
+  );
 
   // Sign Up
   di.registerLazySingleton<SignUpDataSource>(
@@ -97,9 +112,13 @@ Future<void> serviceLocator() async {
     () => SignUpRepositoryImpl(di<SignUpDataSource>()),
   );
 
-  di.registerLazySingleton(() => SignUpUseCase(di<SignUpRepository>()));
+  di.registerLazySingleton(
+    () => SignUpUseCase(di<SignUpRepository>()),
+  );
 
-  di.registerFactory(() => SignUpCubit(di<SignUpUseCase>()));
+  di.registerFactory(
+    () => SignUpCubit(di<SignUpUseCase>()),
+  );
 
   // Password Reset
   di.registerLazySingleton<PasswordResetDataSource>(
@@ -132,8 +151,33 @@ Future<void> serviceLocator() async {
 
   // Session Auth
   di.registerLazySingleton<SessionDataSource>(
-    () => SessionDataSourceImpl(di()),
+    () => SessionDataSourceImpl(di<AuthClient>()),
   );
+
+  di.registerLazySingleton<SessionRepository>(
+    () => SessionRepositoryImpl(di<SessionDataSource>()),
+  );
+
+  di.registerLazySingleton(
+    () => GetCurrentUserUseCase(di<SessionRepository>()),
+  );
+
+  di.registerLazySingleton(
+    () => GetCurrentUserIdUseCase(di<SessionRepository>()),
+  );
+
+  di.registerLazySingleton(
+    () => SignOutUseCase(di<SessionRepository>()),
+  );
+
+  di.registerFactory(
+    () => SessionCubit(
+      getCurrentUserUseCase: di<GetCurrentUserUseCase>(),
+      getCurrentUserIdUseCase: di<GetCurrentUserIdUseCase>(),
+      signOutUseCase: di<SignOutUseCase>(),
+    ),
+  );
+
   // Social Auth
   di.registerLazySingleton<SocialAuthDatasource>(
     () => SocialAuthDatasourceImpl(di<AuthClient>()),
@@ -143,18 +187,23 @@ Future<void> serviceLocator() async {
     () => SocialAuthRepositoryImpl(di<SocialAuthDatasource>()),
   );
 
-  di.registerLazySingleton(() => SocialAuthUsecase(di<SocialAuthRepository>()));
+  di.registerLazySingleton(
+    () => SocialAuthUsecase(di<SocialAuthRepository>()),
+  );
 
-  di.registerFactory(() => SocialAuthCubit(di<SocialAuthUsecase>()));
+  di.registerFactory(
+    () => SocialAuthCubit(di<SocialAuthUsecase>()),
+  );
 
-  // medical_specialties
-
+  // Specialties
   di.registerLazySingleton<SpecialtyRemoteDataSource>(
     () => SpecialtyRemoteDataSourceImpl(di<DatabaseClient>()),
   );
+
   di.registerLazySingleton<SpecialtyRepository>(
     () => SpecialtyRepositoryImpl(di<SpecialtyRemoteDataSource>()),
   );
+
   di.registerLazySingleton<GetSpecialtiesUseCase>(
     () => GetSpecialtiesUseCase(di<SpecialtyRepository>()),
   );
@@ -163,7 +212,7 @@ Future<void> serviceLocator() async {
     () => SpecialtyCubit(di<GetSpecialtiesUseCase>()),
   );
 
-  // Doctor
+  // Doctors
   di.registerLazySingleton<DoctorRemoteDataSource>(
     () => DoctorRemoteDataSourceImpl(di<DatabaseClient>()),
   );
@@ -171,6 +220,7 @@ Future<void> serviceLocator() async {
   di.registerLazySingleton<DoctorRepository>(
     () => DoctorRepositoryImpl(di<DoctorRemoteDataSource>()),
   );
+
   di.registerLazySingleton<GetDoctorsUseCase>(
     () => GetDoctorsUseCase(di<DoctorRepository>()),
   );
@@ -186,11 +236,15 @@ Future<void> serviceLocator() async {
   di.registerLazySingleton<SearchDoctorsUseCase>(
     () => SearchDoctorsUseCase(di<DoctorRepository>()),
   );
+
   di.registerLazySingleton<GetTopRatedDoctorsUseCase>(
     () => GetTopRatedDoctorsUseCase(di<DoctorRepository>()),
   );
+
   di.registerFactory(() => TopDoctorCubit(di()));
+
   di.registerFactory(() => SearchDoctorCubit(di()));
+
   di.registerFactory<DoctorCubit>(
     () => DoctorCubit(
       di<GetDoctorsUseCase>(),
@@ -200,7 +254,6 @@ Future<void> serviceLocator() async {
   );
 
   // Doctor Details
-
   di.registerLazySingleton<DoctorDetailsRemoteDataSource>(
     () => DoctorDetailsRemoteDataSourceImpl(di<DatabaseClient>()),
   );
@@ -217,8 +270,7 @@ Future<void> serviceLocator() async {
     () => DoctorDetailsCubit(di<GetDoctorDetailsUseCase>()),
   );
 
-  // Booking
-
+  // Booking - Create Appointment
   di.registerLazySingleton<BookingRemoteDataSource>(
     () => BookingRemoteDataSourceImpl(di<DatabaseClient>()),
   );
@@ -231,7 +283,25 @@ Future<void> serviceLocator() async {
     () => CreateAppointmentUseCase(di<BookingRepository>()),
   );
 
+  // Booking - Get Booked Times
+  di.registerLazySingleton<BookedTimesRemoteDataSource>(
+    () => BookedTimesRemoteDataSourceImpl(di<DatabaseClient>()),
+  );
+
+  di.registerLazySingleton<BookedTimesRepository>(
+    () => BookedTimesRepositoryImpl(di<BookedTimesRemoteDataSource>()),
+  );
+
+  di.registerLazySingleton<GetBookedTimesUseCase>(
+    () => GetBookedTimesUseCase(di<BookedTimesRepository>()),
+  );
+
+  // Booking Cubit
   di.registerFactory<BookingCubit>(
-    () => BookingCubit(di<CreateAppointmentUseCase>()),
+    () => BookingCubit(
+      di<CreateAppointmentUseCase>(),
+      di<GetCurrentUserIdUseCase>(),
+      di<GetBookedTimesUseCase>(),
+    ),
   );
 }
