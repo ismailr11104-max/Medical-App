@@ -27,6 +27,12 @@ import 'package:medical_app/feature/auth/presentation/cubit/password_reset/passw
 import 'package:medical_app/feature/auth/presentation/cubit/sign_in_cubit/sign_in_cubit.dart';
 import 'package:medical_app/feature/auth/presentation/cubit/sign_up_cubit/sign_up_cubit.dart';
 import 'package:medical_app/feature/auth/presentation/cubit/social_cubit/social_auth_cubit.dart';
+import 'package:medical_app/feature/booking/data/datasources/booking_remote_data_source.dart';
+import 'package:medical_app/feature/booking/data/datasources/booking_remote_data_source_impl.dart';
+import 'package:medical_app/feature/booking/data/repo/booking_repository_impl.dart';
+import 'package:medical_app/feature/booking/domain/repo/booking_repository.dart';
+import 'package:medical_app/feature/booking/domain/usecase/create_appointment_usecase.dart';
+import 'package:medical_app/feature/booking/presentation/cubit/booking_cubit.dart';
 import 'package:medical_app/feature/doctor_details/data/datasources/doctor_details_remote_data_source.dart';
 import 'package:medical_app/feature/doctor_details/data/datasources/doctor_details_remote_data_source_impl.dart';
 import 'package:medical_app/feature/doctor_details/data/repo/doctor_details_repository_impl.dart';
@@ -202,5 +208,23 @@ Future<void> serviceLocator() async {
 
   di.registerFactory<DoctorDetailsCubit>(
     () => DoctorDetailsCubit(di<GetDoctorDetailsUseCase>()),
+  );
+
+  // Booking
+
+  di.registerLazySingleton<BookingRemoteDataSource>(
+    () => BookingRemoteDataSourceImpl(di<DatabaseClient>()),
+  );
+
+  di.registerLazySingleton<BookingRepository>(
+    () => BookingRepositoryImpl(di<BookingRemoteDataSource>()),
+  );
+
+  di.registerLazySingleton<CreateAppointmentUseCase>(
+    () => CreateAppointmentUseCase(di<BookingRepository>()),
+  );
+
+  di.registerFactory<BookingCubit>(
+    () => BookingCubit(di<CreateAppointmentUseCase>()),
   );
 }

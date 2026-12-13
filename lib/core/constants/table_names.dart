@@ -3,4 +3,5 @@ abstract class TableNames {
 
   static const String medicalSpecialties = 'medical_specialties';
   static const String doctors = 'doctors';
+  static const String appointments = 'appointments';
 }
