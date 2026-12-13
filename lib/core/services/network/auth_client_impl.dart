@@ -73,4 +73,21 @@ class AuthClientImpl implements AuthClient {
       authScreenLaunchMode: LaunchMode.externalApplication,
     );
   }
+
+  // Session
+
+  @override
+  User? getCurrentUser() {
+    return _supabaseClient.currentUser;
+  }
+
+  @override
+  String? getCurrentUserId() {
+    return _supabaseClient.currentUser?.id;
+  }
+
+  @override
+  Future<void> signOut() async {
+    await _supabaseClient.signOut();
+  }
 }
