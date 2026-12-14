@@ -34,4 +34,13 @@ abstract class DatabaseClient {
     String functionName, {
     Map<String, dynamic> params = const {},
   });
+
+
+  Future<Map<String, dynamic>> update(
+      String table, {
+        required Object id,
+        String idColumn = 'id',
+        required Map<String, dynamic> data,
+      });
+
 }
