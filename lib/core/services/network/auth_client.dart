@@ -27,4 +27,10 @@ abstract class AuthClient {
   });
 
   Future<bool> signInWithOAuth(OAuthProvider provider, String callback);
+
+  User? getCurrentUser();
+
+  String? getCurrentUserId();
+
+  Future<void> signOut();
 }
