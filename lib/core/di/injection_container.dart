@@ -3,6 +3,9 @@ import 'package:medical_app/core/services/network/auth_client.dart';
 import 'package:medical_app/core/services/network/auth_client_impl.dart';
 import 'package:medical_app/feature/auth/data/data_source/password_reset_data_source.dart';
 import 'package:medical_app/feature/auth/data/data_source/password_reset_data_source_impl.dart';
+// Session Data Source
+import 'package:medical_app/feature/auth/data/data_source/session_data_source.dart';
+import 'package:medical_app/feature/auth/data/data_source/session_data_source_impl.dart';
 import 'package:medical_app/feature/auth/data/data_source/sign_in_data_source.dart';
 import 'package:medical_app/feature/auth/data/data_source/sign_in_data_source_impl.dart';
 import 'package:medical_app/feature/auth/data/data_source/sign_up_data_source.dart';
@@ -77,10 +80,12 @@ import '../services/network/database_client_impl.dart';
 final GetIt di = GetIt.instance;
 
 Future<void> serviceLocator() async {
+  // Auth Client
   di.registerLazySingleton<AuthClient>(
     () => AuthClientImpl(Supabase.instance.client.auth),
   );
 
+  // Database Client
   di.registerLazySingleton<DatabaseClient>(
     () => DatabaseClientImpl(Supabase.instance.client),
   );
@@ -139,9 +144,6 @@ Future<void> serviceLocator() async {
       di<UpdatePasswordUseCase>(),
     ),
   );
-<<<<<<< Updated upstream
-  // Social Auth
-=======
 
   // Session Auth
   di.registerLazySingleton<SessionDataSource>(
@@ -156,11 +158,7 @@ Future<void> serviceLocator() async {
 
   di.registerLazySingleton(() => GetCurrentUserIdUseCase(di()));
 
-<<<<<<< Updated upstream
-  di.registerLazySingleton(() => SignOutUseCase(di()));
-=======
   di.registerLazySingleton(() => SignOutUseCase(di<SessionRepository>()));
->>>>>>> Stashed changes
 
   di.registerFactory(
     () => SessionCubit(
@@ -169,7 +167,8 @@ Future<void> serviceLocator() async {
       signOutUseCase: di(),
     ),
   );
->>>>>>> Stashed changes
+
+  // Social Auth
   di.registerLazySingleton<SocialAuthDatasource>(
     () => SocialAuthDatasourceImpl(di<AuthClient>()),
   );
@@ -181,18 +180,16 @@ Future<void> serviceLocator() async {
   di.registerLazySingleton(() => SocialAuthUsecase(di<SocialAuthRepository>()));
 
   di.registerFactory(() => SocialAuthCubit(di<SocialAuthUsecase>()));
-<<<<<<< Updated upstream
 
-  // medical_specialties
-=======
->>>>>>> Stashed changes
-
+  // Medical Specialties
   di.registerLazySingleton<SpecialtyRemoteDataSource>(
     () => SpecialtyRemoteDataSourceImpl(di<DatabaseClient>()),
   );
+
   di.registerLazySingleton<SpecialtyRepository>(
     () => SpecialtyRepositoryImpl(di<SpecialtyRemoteDataSource>()),
   );
+
   di.registerLazySingleton<GetSpecialtiesUseCase>(
     () => GetSpecialtiesUseCase(di<SpecialtyRepository>()),
   );
@@ -209,6 +206,7 @@ Future<void> serviceLocator() async {
   di.registerLazySingleton<DoctorRepository>(
     () => DoctorRepositoryImpl(di<DoctorRemoteDataSource>()),
   );
+
   di.registerLazySingleton<GetDoctorsUseCase>(
     () => GetDoctorsUseCase(di<DoctorRepository>()),
   );
@@ -224,11 +222,15 @@ Future<void> serviceLocator() async {
   di.registerLazySingleton<SearchDoctorsUseCase>(
     () => SearchDoctorsUseCase(di<DoctorRepository>()),
   );
+
   di.registerLazySingleton<GetTopRatedDoctorsUseCase>(
     () => GetTopRatedDoctorsUseCase(di<DoctorRepository>()),
   );
+
   di.registerFactory(() => TopDoctorCubit(di()));
+
   di.registerFactory(() => SearchDoctorCubit(di()));
+
   di.registerFactory<DoctorCubit>(
     () => DoctorCubit(
       di<GetDoctorsUseCase>(),
@@ -238,7 +240,6 @@ Future<void> serviceLocator() async {
   );
 
   // Doctor Details
-
   di.registerLazySingleton<DoctorDetailsRemoteDataSource>(
     () => DoctorDetailsRemoteDataSourceImpl(di<DatabaseClient>()),
   );
@@ -256,7 +257,6 @@ Future<void> serviceLocator() async {
   );
 
   // Booking
-
   // Create Appointment
   di.registerLazySingleton<BookingRemoteDataSource>(
     () => BookingRemoteDataSourceImpl(di<DatabaseClient>()),
@@ -291,6 +291,7 @@ Future<void> serviceLocator() async {
       di<GetBookedTimesUseCase>(),
     ),
   );
+
   // Booking - Get My Appointments
   di.registerLazySingleton<GetMyAppointmentsUseCase>(
     () => GetMyAppointmentsUseCase(di<BookingRepository>()),
