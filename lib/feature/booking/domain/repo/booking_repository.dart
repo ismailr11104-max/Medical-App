@@ -9,4 +9,12 @@ abstract class BookingRepository {
     required DateTime appointmentDate,
     required String appointmentTime,
   });
+
+  Future<Either<Failure, List<AppointmentEntity>>> getMyAppointments({
+    required String patientId,
+  });
+
+  Future<Either<Failure, AppointmentEntity>> cancelAppointment({
+    required String appointmentId,
+  });
 }

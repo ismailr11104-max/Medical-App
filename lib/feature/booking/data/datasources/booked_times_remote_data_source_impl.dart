@@ -26,6 +26,11 @@ class BookedTimesRemoteDataSourceImpl implements BookedTimesRemoteDataSource {
 
       return response.map((appointment) {
         final time = appointment['appointment_time'].toString();
+
+        final parsedTime = DateFormat(time.length == 5 ? 'HH:mm' : 'HH:mm:ss')
+            .parse(time);
+
+        return DateFormat('hh:mm a').format(parsedTime);
         return DateFormat('hh:mm a').format(
           DateFormat(time.length == 5 ? 'HH:mm' : 'HH:mm:ss').parse(time),
         );
