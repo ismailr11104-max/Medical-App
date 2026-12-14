@@ -7,4 +7,8 @@ abstract class BookingRemoteDataSource {
     required DateTime appointmentDate,
     required String appointmentTime,
   });
+
+  Future<List<AppointmentModel>> getMyAppointments({required String patientId});
+
+  Future<AppointmentModel> cancelAppointment({required String appointmentId});
 }

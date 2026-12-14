@@ -34,4 +34,40 @@ class BookingRepositoryImpl implements BookingRepository {
       return Left(ServerFailure(e.message));
     }
   }
+
+  @override
+  Future<Either<Failure, AppointmentEntity>> cancelAppointment({
+    required String appointmentId,
+  }) async {
+    try {
+      final response = await _remoteDataSource.cancelAppointment(
+        appointmentId: appointmentId,
+      );
+      return Right(response);
+    } on NetworkException catch (e) {
+      return Left(NetworkFailure(e.message));
+    } on AuthException catch (e) {
+      return Left(AuthFailure(e.message));
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message));
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<AppointmentEntity>>> getMyAppointments({
+    required String patientId,
+  }) async {
+    try {
+      final response = await _remoteDataSource.getMyAppointments(
+        patientId: patientId,
+      );
+      return Right(response);
+    } on NetworkException catch (e) {
+      return Left(NetworkFailure(e.message));
+    } on AuthException catch (e) {
+      return Left(AuthFailure(e.message));
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message));
+    }
+  }
 }

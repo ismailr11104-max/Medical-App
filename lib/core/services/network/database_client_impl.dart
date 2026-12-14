@@ -94,4 +94,25 @@ class DatabaseClientImpl implements DatabaseClient {
 
     return List<Map<String, dynamic>>.from(response);
   }
+
+  @override
+  Future<Map<String, dynamic>> update(
+    String table, {
+    required Object id,
+    String idColumn = 'id',
+    required Map<String, dynamic> data,
+  }) async {
+    try {
+      final response = await _client
+          .from(table)
+          .update(data)
+          .eq(idColumn, id)
+          .select()
+          .single();
+
+      return response;
+    } catch (e) {
+      throw ServerException(e.toString());
+    }
+  }
 }

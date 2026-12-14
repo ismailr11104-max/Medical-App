@@ -39,9 +39,12 @@ import 'package:medical_app/feature/booking/data/repo/booked_times_repository_im
 import 'package:medical_app/feature/booking/data/repo/booking_repository_impl.dart';
 import 'package:medical_app/feature/booking/domain/repo/booked_times_repository.dart';
 import 'package:medical_app/feature/booking/domain/repo/booking_repository.dart';
+import 'package:medical_app/feature/booking/domain/usecase/cancel_appointment_usecase.dart';
 import 'package:medical_app/feature/booking/domain/usecase/create_appointment_usecase.dart';
 import 'package:medical_app/feature/booking/domain/usecase/get_booked_times_usecase.dart';
+import 'package:medical_app/feature/booking/domain/usecase/get_my_appointments_usecase.dart';
 import 'package:medical_app/feature/booking/presentation/cubit/booking_cubit.dart';
+import 'package:medical_app/feature/booking/presentation/cubit/my_appointments/my_appointments_cubit.dart';
 import 'package:medical_app/feature/doctor_details/data/datasources/doctor_details_remote_data_source.dart';
 import 'package:medical_app/feature/doctor_details/data/datasources/doctor_details_remote_data_source_impl.dart';
 import 'package:medical_app/feature/doctor_details/data/repo/doctor_details_repository_impl.dart';
@@ -153,7 +156,11 @@ Future<void> serviceLocator() async {
 
   di.registerLazySingleton(() => GetCurrentUserIdUseCase(di()));
 
+<<<<<<< Updated upstream
   di.registerLazySingleton(() => SignOutUseCase(di()));
+=======
+  di.registerLazySingleton(() => SignOutUseCase(di<SessionRepository>()));
+>>>>>>> Stashed changes
 
   di.registerFactory(
     () => SessionCubit(
@@ -174,8 +181,11 @@ Future<void> serviceLocator() async {
   di.registerLazySingleton(() => SocialAuthUsecase(di<SocialAuthRepository>()));
 
   di.registerFactory(() => SocialAuthCubit(di<SocialAuthUsecase>()));
+<<<<<<< Updated upstream
 
   // medical_specialties
+=======
+>>>>>>> Stashed changes
 
   di.registerLazySingleton<SpecialtyRemoteDataSource>(
     () => SpecialtyRemoteDataSourceImpl(di<DatabaseClient>()),
@@ -279,6 +289,24 @@ Future<void> serviceLocator() async {
       di<CreateAppointmentUseCase>(),
       di<GetCurrentUserIdUseCase>(),
       di<GetBookedTimesUseCase>(),
+    ),
+  );
+  // Booking - Get My Appointments
+  di.registerLazySingleton<GetMyAppointmentsUseCase>(
+    () => GetMyAppointmentsUseCase(di<BookingRepository>()),
+  );
+
+  // Booking - Cancel Appointment
+  di.registerLazySingleton<CancelAppointmentUseCase>(
+    () => CancelAppointmentUseCase(di<BookingRepository>()),
+  );
+
+  // My Appointments Cubit
+  di.registerFactory<MyAppointmentsCubit>(
+    () => MyAppointmentsCubit(
+      di<GetCurrentUserIdUseCase>(),
+      di<GetMyAppointmentsUseCase>(),
+      di<CancelAppointmentUseCase>(),
     ),
   );
 }

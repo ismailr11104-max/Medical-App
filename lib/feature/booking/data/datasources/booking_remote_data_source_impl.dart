@@ -36,4 +36,45 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
       throw ServerException('Failed to create appointment: ${e.toString()}');
     }
   }
+
+  @override
+  Future<List<AppointmentModel>> getMyAppointments({
+    required String patientId,
+  }) async {
+    try {
+      final response = await _databaseClient.select(
+        TableNames.appointments,
+        columns: '''
+          *,
+          doctor:doctors(*)
+        ''',
+        filters: {'patient_id': patientId},
+      );
+
+      return response.map((json) => AppointmentModel.fromJson(json)).toList();
+    } on ServerException {
+      rethrow;
+    } catch (e) {
+      throw ServerException('Failed to get appointments: ${e.toString()}');
+    }
+  }
+
+  @override
+  Future<AppointmentModel> cancelAppointment({
+    required String appointmentId,
+  }) async {
+    try {
+      final response = await _databaseClient.update(
+        TableNames.appointments,
+        id: appointmentId,
+        data: {'status': 'canceled'},
+      );
+
+      return AppointmentModel.fromJson(response);
+    } on ServerException {
+      rethrow;
+    } catch (e) {
+      throw ServerException('Failed to cancel appointment: ${e.toString()}');
+    }
+  }
 }
