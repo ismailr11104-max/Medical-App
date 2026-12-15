@@ -4,6 +4,7 @@ import 'package:medical_app/core/di/injection_container.dart';
 import 'package:medical_app/core/enums/response_status.dart';
 import 'package:medical_app/core/widgets/custom_app_bar.dart';
 import 'package:medical_app/feature/booking/presentation/cubit/booking_cubit.dart';
+import 'package:medical_app/feature/booking/presentation/cubit/my_appointments/my_appointments_cubit.dart';
 import 'package:medical_app/feature/doctor_details/presentation/cubit/doctor_details_cubit.dart';
 import 'package:medical_app/feature/doctor_details/presentation/widgets/doctor_details_view_cubit.dart';
 
@@ -42,6 +43,8 @@ class DoctorDetailsView extends StatelessWidget {
                     backgroundColor: Colors.green,
                   ),
                 );
+                context.read<MyAppointmentsCubit>().getMyAppointments();
+                Navigator.pop(context);
               }
 
               if (state.status == ResponseStatus.error) {

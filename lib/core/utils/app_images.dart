@@ -10,4 +10,13 @@ abstract final class AppImages {
   static const String user = 'assets/images/user.svg';
   static const String eye = 'assets/images/eye.svg';
   static const String eyeSlash = 'assets/images/eye_slash.svg';
+
+  static const String homeActive = 'assets/images/home_active.svg';
+  static const String homeNon = 'assets/images/home_non.svg';
+  static const String bookingActive = 'assets/images/booking_active.svg';
+  static const String bookingNon = 'assets/images/booking_non.svg';
+  static const String messageActive = 'assets/images/message_active.svg';
+  static const String messageNon = 'assets/images/message_non.svg';
+  static const String profileActive = 'assets/images/profile_active.svg';
+  static const String profileNon = 'assets/images/profile_non.svg';
 }
