@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:medical_app/feature/booking/presentation/cubit/my_appointments/my_appointments_cubit.dart';
 import 'package:medical_app/feature/doctor_details/presentation/screens/doctor_details_view.dart';
 
 import 'doctor_list_card.dart';
@@ -19,9 +21,14 @@ class DoctorListView extends StatelessWidget {
         final doctor = doctors[index];
         return DoctorListCard(
           onTap: () {
-            Navigator.of(context).pushNamed(
-              DoctorDetailsView.doctorDetailsRouts,
-              arguments: doctor.id,
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => BlocProvider.value(
+                  value: context.read<MyAppointmentsCubit>(),
+                  child: DoctorDetailsView(doctorId: doctor.id),
+                ),
+              ),
             );
           },
           name: doctor.fullName,

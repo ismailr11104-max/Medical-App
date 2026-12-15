@@ -6,14 +6,16 @@ import 'package:medical_app/feature/auth/presentation/cubit/sign_in_cubit/sign_i
 import 'package:medical_app/feature/auth/presentation/cubit/social_cubit/social_auth_cubit.dart';
 import 'package:medical_app/feature/auth/presentation/cubit/social_cubit/social_auth_state.dart';
 import 'package:medical_app/feature/auth/presentation/widgets/signin_body.dart';
-import 'package:medical_app/feature/home/presentaion/screen/home_view.dart';
+import 'package:medical_app/feature/bottom_nav_bar/presentation/screens/main_navigation_view.dart';
 
 class SignInCubitView extends StatelessWidget {
   const SignInCubitView({super.key});
 
   void _navigateToHome(BuildContext context) {
-    Navigator.of(context)
-        .pushNamedAndRemoveUntil(HomeView.homeRouts, (route) => false);
+    Navigator.of(context).pushNamedAndRemoveUntil(
+      MainNavigationView.navigationRoute,
+      (route) => false,
+    );
   }
 
   @override

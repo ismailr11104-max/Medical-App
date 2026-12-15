@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:medical_app/core/widgets/doctor_card.dart';
+import 'package:medical_app/feature/booking/presentation/cubit/my_appointments/my_appointments_cubit.dart';
 import 'package:medical_app/feature/doctor_details/presentation/screens/doctor_details_view.dart';
 import 'package:medical_app/feature/doctors/presentation/cubit/cubit_top_doctor/top_doctor_cubit.dart';
 import 'package:medical_app/feature/doctors/presentation/cubit/doctor_state.dart';
@@ -51,9 +52,14 @@ class TopDoctorsSection extends StatelessWidget {
                     final doctor = doctors[index];
                     return DoctorCard(
                       onTap: () {
-                        Navigator.of(context).pushNamed(
-                          DoctorDetailsView.doctorDetailsRouts,
-                          arguments: doctor.id,
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => BlocProvider.value(
+                              value: context.read<MyAppointmentsCubit>(),
+                              child: DoctorDetailsView(doctorId: doctor.id),
+                            ),
+                          ),
                         );
                       },
                       name: doctor.fullName,
