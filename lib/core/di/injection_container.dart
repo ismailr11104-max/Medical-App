@@ -5,6 +5,8 @@ import 'package:medical_app/core/services/network/database_client.dart';
 import 'package:medical_app/core/services/network/database_client_impl.dart';
 import 'package:medical_app/core/services/network/storage_client.dart';
 import 'package:medical_app/core/services/network/storage_client_impl.dart';
+import 'package:medical_app/core/services/network/supa_base_realtime_client.dart';
+import 'package:medical_app/core/services/network/supa_base_realtime_client_impl.dart';
 import 'package:medical_app/feature/auth/data/data_source/password_reset_data_source.dart';
 import 'package:medical_app/feature/auth/data/data_source/password_reset_data_source_impl.dart';
 import 'package:medical_app/feature/auth/data/data_source/session_data_source.dart';
@@ -51,6 +53,18 @@ import 'package:medical_app/feature/booking/domain/usecase/get_booked_times_usec
 import 'package:medical_app/feature/booking/domain/usecase/get_my_appointments_usecase.dart';
 import 'package:medical_app/feature/booking/presentation/cubit/booking_cubit.dart';
 import 'package:medical_app/feature/booking/presentation/cubit/my_appointments/my_appointments_cubit.dart';
+import 'package:medical_app/feature/chat/data/data_sources/chat_remote_data_source.dart';
+import 'package:medical_app/feature/chat/data/data_sources/chat_remote_data_source_impl.dart';
+import 'package:medical_app/feature/chat/data/repo/chat_repository_impl.dart';
+import 'package:medical_app/feature/chat/domain/repo/chat_repository.dart';
+import 'package:medical_app/feature/chat/domain/use_case/create_conversation_usecase.dart';
+import 'package:medical_app/feature/chat/domain/use_case/get_conversations_usecase.dart';
+import 'package:medical_app/feature/chat/domain/use_case/get_messages_usecase.dart';
+import 'package:medical_app/feature/chat/domain/use_case/send_message_usecase.dart';
+import 'package:medical_app/feature/chat/domain/use_case/watch_messages_usecase.dart';
+import 'package:medical_app/feature/chat/presentaion/cubit/chat_details/chat_details_cubit.dart';
+import 'package:medical_app/feature/chat/presentaion/cubit/conversations/conversations_cubit.dart';
+import 'package:medical_app/feature/chat/presentaion/cubit/create_conversation/create_conversation_cubit.dart';
 import 'package:medical_app/feature/doctor_details/data/datasources/doctor_details_remote_data_source.dart';
 import 'package:medical_app/feature/doctor_details/data/datasources/doctor_details_remote_data_source_impl.dart';
 import 'package:medical_app/feature/doctor_details/data/repo/doctor_details_repository_impl.dart';
@@ -100,6 +114,9 @@ Future<void> serviceLocator() async {
     () => DatabaseClientImpl(Supabase.instance.client),
   );
 
+  di.registerLazySingleton<SupabaseRealtimeClient>(
+    () => SupabaseRealtimeClientImpl(Supabase.instance.client),
+  );
   // Storage Client
   di.registerLazySingleton<StorageClient>(
     () => StorageClientImpl(Supabase.instance.client.storage),
@@ -357,5 +374,50 @@ Future<void> serviceLocator() async {
       di<UpdateProfileUseCase>(),
       di<UploadProfileImageUseCase>(),
     ),
+  );
+
+  di.registerLazySingleton<ChatRemoteDataSource>(
+    () => ChatRemoteDataSourceImpl(
+      di<DatabaseClient>(),
+      di<SupabaseRealtimeClient>(),
+    ),
+  );
+
+  // Repository
+  di.registerLazySingleton<ChatRepository>(
+    () => ChatRepositoryImpl(di<ChatRemoteDataSource>()),
+  );
+
+  // Use Cases
+  di.registerLazySingleton(() => GetConversationsUseCase(di<ChatRepository>()));
+
+  di.registerLazySingleton(() => GetMessagesUseCase(di<ChatRepository>()));
+
+  di.registerLazySingleton(() => SendMessageUseCase(di<ChatRepository>()));
+
+  di.registerLazySingleton(() => WatchMessagesUseCase(di<ChatRepository>()));
+
+  di.registerFactory(
+    () => ConversationsCubit(
+      di<GetConversationsUseCase>(),
+      di<GetCurrentUserIdUseCase>(),
+    ),
+  );
+
+  di.registerFactory(
+    () => ChatDetailsCubit(
+      di<GetMessagesUseCase>(),
+      di<SendMessageUseCase>(),
+      di<WatchMessagesUseCase>(),
+      di<GetCurrentUserIdUseCase>(),
+    ),
+  );
+
+  di.registerLazySingleton(
+    () => CreateConversationUseCase(di<ChatRepository>()),
+  );
+
+  di.registerFactory(
+    () => CreateConversationCubit(di<CreateConversationUseCase>()),
   );
 }

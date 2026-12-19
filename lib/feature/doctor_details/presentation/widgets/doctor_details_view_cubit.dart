@@ -8,10 +8,12 @@ class DoctorDetailsViewCubit extends StatelessWidget {
   final DateTime selectedDate;
   final String? selectedTime;
   final List<String> bookedTimes;
+
   final ValueChanged<DateTime> onDateSelected;
   final ValueChanged<String> onTimeSelected;
 
   final VoidCallback onBookAppointment;
+  final VoidCallback onChatPressed;
 
   const DoctorDetailsViewCubit({
     super.key,
@@ -20,6 +22,7 @@ class DoctorDetailsViewCubit extends StatelessWidget {
     required this.onDateSelected,
     required this.onTimeSelected,
     required this.onBookAppointment,
+    required this.onChatPressed,
     required this.bookedTimes,
   });
 
@@ -45,6 +48,7 @@ class DoctorDetailsViewCubit extends StatelessWidget {
             onDateSelected: onDateSelected,
             onTimeSelected: onTimeSelected,
             onBookAppointment: onBookAppointment,
+            onChatPressed: onChatPressed,
             bookedTimes: bookedTimes,
           );
         }

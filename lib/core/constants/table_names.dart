@@ -5,4 +5,6 @@ abstract class TableNames {
   static const String doctors = 'doctors';
   static const String appointments = 'appointments';
   static const String avatarsBucket = 'avatars';
+  static const String messages = 'messages';
+  static const String conversations = 'conversations';
 }

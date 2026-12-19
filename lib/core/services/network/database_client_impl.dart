@@ -12,13 +12,19 @@ class DatabaseClientImpl implements DatabaseClient {
     String table, {
     String columns = '*',
     Map<String, dynamic> filters = const {},
+    String? orderBy,
+    bool ascending = true,
   }) async {
-    var request = _client.from(table).select(columns);
+    dynamic request = _client.from(table).select(columns);
 
     if (filters.isNotEmpty) {
       filters.forEach((key, value) {
         request = request.eq(key, value);
       });
+    }
+
+    if (orderBy != null) {
+      request = request.order(orderBy, ascending: ascending);
     }
     final response = await request;
     return List<Map<String, dynamic>>.from(response);

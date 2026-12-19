@@ -3,6 +3,8 @@ abstract class DatabaseClient {
     String table, {
     String columns = '*',
     Map<String, dynamic> filters = const {},
+    String? orderBy,
+    bool ascending = true,
   });
 
   Future<Map<String, dynamic>?> selectById(
@@ -35,12 +37,10 @@ abstract class DatabaseClient {
     Map<String, dynamic> params = const {},
   });
 
-
   Future<Map<String, dynamic>> update(
-      String table, {
-        required Object id,
-        String idColumn = 'id',
-        required Map<String, dynamic> data,
-      });
-
+    String table, {
+    required Object id,
+    String idColumn = 'id',
+    required Map<String, dynamic> data,
+  });
 }
