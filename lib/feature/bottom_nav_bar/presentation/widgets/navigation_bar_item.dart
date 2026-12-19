@@ -15,10 +15,13 @@ class NavigationBarItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SvgPicture.asset(
-      isSelected ? item.activeIcon : item.nonActiveIcon,
-      width: 20,
-      height: 20,
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: SvgPicture.asset(
+        isSelected ? item.activeIcon : item.nonActiveIcon,
+        width: 20,
+        height: 20,
+      ),
     );
   }
 }
