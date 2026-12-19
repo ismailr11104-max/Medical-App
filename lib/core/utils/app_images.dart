@@ -19,4 +19,5 @@ abstract final class AppImages {
   static const String messageNon = 'assets/images/message_non.svg';
   static const String profileActive = 'assets/images/profile_active.svg';
   static const String profileNon = 'assets/images/profile_non.svg';
+  static const String component = 'assets/images/component.svg';
 }
