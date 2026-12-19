@@ -18,6 +18,7 @@ class DoctorDetailsBody extends StatelessWidget {
   final ValueChanged<String> onTimeSelected;
 
   final VoidCallback onBookAppointment;
+  final VoidCallback onChatPressed;
 
   const DoctorDetailsBody({
     super.key,
@@ -28,6 +29,7 @@ class DoctorDetailsBody extends StatelessWidget {
     required this.onDateSelected,
     required this.onTimeSelected,
     required this.onBookAppointment,
+    required this.onChatPressed,
   });
 
   @override
@@ -41,28 +43,42 @@ class DoctorDetailsBody extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(height: 24),
+
                 DoctorInfoSection(doctor: doctor),
+
                 const SizedBox(height: 28),
+
                 DoctorAboutSection(doctor: doctor),
+
                 const SizedBox(height: 28),
+
                 DoctorDateSelector(
                   selectedDate: selectedDate,
                   onDateSelected: onDateSelected,
                 ),
+
                 const SizedBox(height: 28),
+
                 const Divider(color: Color(0xFFE5F0EF), thickness: 1),
+
                 const SizedBox(height: 28),
+
                 DoctorTimeSelector(
                   selectedTime: selectedTime,
                   bookedTimes: bookedTimes,
                   onTimeSelected: onTimeSelected,
                 ),
+
                 const SizedBox(height: 24),
               ],
             ),
           ),
         ),
-        DoctorDetailsBottomBar(onBookAppointment: onBookAppointment),
+
+        DoctorDetailsBottomBar(
+          onBookAppointment: onBookAppointment,
+          onChatPressed: onChatPressed,
+        ),
       ],
     );
   }

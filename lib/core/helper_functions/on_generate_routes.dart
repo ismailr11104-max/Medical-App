@@ -20,9 +20,7 @@ Route<dynamic> onGenerateRoutes(RouteSettings settings) {
     case TopDoctorView.topDoctorRoute:
       return MaterialPageRoute(builder: (context) => const TopDoctorView());
     case MainNavigationView.navigationRoute:
-      return MaterialPageRoute(
-        builder: (context) => const MainNavigationView(),
-      );
+      return MaterialPageRoute(builder: (context) => MainNavigationView());
     case DoctorDetailsView.doctorDetailsRouts:
       final doctorId = settings.arguments as String;
       return MaterialPageRoute(
