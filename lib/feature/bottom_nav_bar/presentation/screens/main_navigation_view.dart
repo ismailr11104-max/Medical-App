@@ -5,7 +5,7 @@ import 'package:medical_app/feature/booking/presentation/cubit/my_appointments/m
 import 'package:medical_app/feature/booking/presentation/screens/my_appointments_view.dart';
 import 'package:medical_app/feature/home/presentaion/screen/home_view.dart';
 import 'package:medical_app/feature/messages/presentaion/message_view.dart';
-import 'package:medical_app/feature/profile/presentaion/profile_view.dart';
+import 'package:medical_app/feature/profile/presentaion/screens/profile_view.dart';
 
 import '../cubit/navigation_cubit.dart';
 import '../widgets/custom_bottom_navigation_bar.dart';

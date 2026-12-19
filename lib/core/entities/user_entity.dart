@@ -6,6 +6,9 @@ class UserEntity extends Equatable {
   final String? displayName;
   final String? photoUrl;
   final String? phoneNumber;
+  final DateTime? dateOfBirth;
+  final String? gender;
+  final String? bloodType;
   final bool isEmailVerified;
   final DateTime createdAt;
 
@@ -15,6 +18,9 @@ class UserEntity extends Equatable {
     this.displayName,
     this.photoUrl,
     this.phoneNumber,
+    this.dateOfBirth,
+    this.gender,
+    this.bloodType,
     required this.isEmailVerified,
     required this.createdAt,
   });
@@ -26,6 +32,9 @@ class UserEntity extends Equatable {
     displayName,
     photoUrl,
     phoneNumber,
+    dateOfBirth,
+    gender,
+    bloodType,
     isEmailVerified,
     createdAt,
   ];
