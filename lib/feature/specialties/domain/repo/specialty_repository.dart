@@ -4,4 +4,6 @@ import 'package:medical_app/feature/specialties/domain/entities/specialty_entity
 
 abstract class SpecialtyRepository {
   Future<Either<Failure, List<SpecialtyEntity>>> getSpecialties();
+
+  Stream<List<SpecialtyEntity>> watchSpecialties();
 }

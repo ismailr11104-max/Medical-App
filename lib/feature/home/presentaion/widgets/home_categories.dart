@@ -17,11 +17,25 @@ class HomeCategories extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SectionHeader(title: 'Specialties', onActionTap: () {}),
+
         BlocConsumer<SpecialtyCubit, SpecialtyState>(
+          listenWhen: (previous, current) {
+            if (current is! SpecialtySuccess) return false;
+
+            if (current.specialties.isEmpty) return false;
+
+            if (previous is SpecialtySuccess &&
+                previous.specialties.isNotEmpty) {
+              return previous.specialties.first.id !=
+                  current.specialties.first.id;
+            }
+
+            return true;
+          },
           listener: (context, state) {
-            if (state is SpecialtySuccess && state.specialties.isNotEmpty) {
+            if (state is SpecialtySuccess) {
               context.read<DoctorCubit>().getDoctorsBySpecialty(
-                state.specialties.first.id.toString(),
+                state.specialties.first.id,
               );
             }
           },
@@ -37,6 +51,10 @@ class HomeCategories extends StatelessWidget {
             if (state is SpecialtySuccess) {
               final specialties = state.specialties;
 
+              if (specialties.isEmpty) {
+                return const Center(child: Text('No specialties available'));
+              }
+
               return SizedBox(
                 height: 100,
                 child: ListView.separated(
@@ -49,7 +67,7 @@ class HomeCategories extends StatelessWidget {
                     return CategoryItem(
                       onTap: () {
                         context.read<DoctorCubit>().getDoctorsBySpecialty(
-                          specialty.id.toString(),
+                          specialty.id,
                         );
                       },
                       title: specialty.name,
@@ -70,4 +88,6 @@ class HomeCategories extends StatelessWidget {
       ],
     );
   }
+}
+
 }
