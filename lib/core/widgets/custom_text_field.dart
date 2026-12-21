@@ -9,6 +9,8 @@ class CustomTextField extends StatefulWidget {
   final TextEditingController? controller;
   final String? Function(String?)? validator;
   final TextInputType keyboardType;
+  final bool readOnly;
+  final VoidCallback? onTap;
 
   const CustomTextField({
     super.key,
@@ -18,6 +20,8 @@ class CustomTextField extends StatefulWidget {
     this.controller,
     this.validator,
     this.keyboardType = TextInputType.text,
+    this.readOnly = false,
+    this.onTap,
   });
 
   @override
@@ -29,14 +33,16 @@ class _CustomTextFieldState extends State<CustomTextField> {
 
   @override
   Widget build(BuildContext context) {
-    final Color activeColor = const Color(0xFF199A8E);
-    final Color inactiveColor = const Color(0xFFA1A8B0);
+    const Color activeColor = Color(0xFF199A8E);
+    const Color inactiveColor = Color(0xFFA1A8B0);
 
     return TextFormField(
       controller: widget.controller,
       obscureText: widget.isPassword ? _obscureText : false,
       validator: widget.validator,
       keyboardType: widget.keyboardType,
+      readOnly: widget.readOnly,
+      onTap: widget.onTap,
       autovalidateMode: AutovalidateMode.onUserInteraction,
       style: const TextStyle(
         color: Color(0xFF101623),
@@ -45,7 +51,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
       ),
       decoration: InputDecoration(
         hintText: widget.hintText,
-        hintStyle: TextStyle(color: inactiveColor, fontSize: 15),
+        hintStyle: const TextStyle(color: inactiveColor, fontSize: 15),
         filled: true,
         fillColor: const Color(0xFFF9FAFB),
         contentPadding: const EdgeInsets.symmetric(
@@ -69,7 +75,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
                     _obscureText ? AppImages.eyeSlash : AppImages.eye,
                     width: 24,
                     height: 24,
-                    colorFilter: ColorFilter.mode(
+                    colorFilter: const ColorFilter.mode(
                       inactiveColor,
                       BlendMode.srcIn,
                     ),
@@ -81,14 +87,13 @@ class _CustomTextFieldState extends State<CustomTextField> {
           minWidth: 56,
           minHeight: 24,
         ),
-
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(30),
           borderSide: const BorderSide(color: Color(0xFFE5E7EB), width: 1.2),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(30),
-          borderSide: BorderSide(color: activeColor, width: 1.5),
+          borderSide: const BorderSide(color: activeColor, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(30),

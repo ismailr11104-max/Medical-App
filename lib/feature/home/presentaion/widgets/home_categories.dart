@@ -89,3 +89,5 @@ class HomeCategories extends StatelessWidget {
     );
   }
 }
+
+}

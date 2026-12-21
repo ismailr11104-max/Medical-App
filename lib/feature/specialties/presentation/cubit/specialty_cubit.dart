@@ -38,3 +38,4 @@ class SpecialtyCubit extends Cubit<SpecialtyState> {
     return super.close();
   }
 }
+

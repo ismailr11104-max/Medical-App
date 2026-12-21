@@ -8,10 +8,14 @@ class UserModel extends UserEntity {
     super.displayName,
     super.photoUrl,
     super.phoneNumber,
+    super.dateOfBirth,
+    super.gender,
+    super.bloodType,
     required super.isEmailVerified,
     required super.createdAt,
   });
 
+  // Supabase Auth
   factory UserModel.fromSupaBaseUser(User user) {
     return UserModel(
       id: user.id,
@@ -19,9 +23,8 @@ class UserModel extends UserEntity {
       isEmailVerified: user.emailConfirmedAt != null,
       createdAt: DateTime.parse(user.createdAt),
       displayName:
-          user.userMetadata?['displayName'] ??
-          user.userMetadata?['display_name'] ??
           user.userMetadata?['full_name'] ??
+          user.userMetadata?['display_name'] ??
           user.userMetadata?['name'],
       phoneNumber: user.phone,
       photoUrl:
@@ -29,47 +32,47 @@ class UserModel extends UserEntity {
     );
   }
 
+  // Supabase profiles table
   factory UserModel.fromJson(Map<String, dynamic> json) {
     return UserModel(
       id: json['id'] as String,
-      email: json['email'] as String,
-      displayName: json['display_name'] as String?,
-      photoUrl: json['photo_url'] as String?,
-      phoneNumber: json['phone_number'] as String?,
-      isEmailVerified: json['is_email_verified'] as bool? ?? false,
+      email: json['email'] as String? ?? '',
+      displayName: json['full_name'] as String?,
+      photoUrl: json['avatar_url'] as String?,
+      phoneNumber: json['phone'] as String?,
+      dateOfBirth: json['date_of_birth'] != null
+          ? DateTime.parse(json['date_of_birth'] as String)
+          : null,
+      gender: json['gender'] as String?,
+      bloodType: json['blood_type'] as String?,
+      isEmailVerified: false,
       createdAt: DateTime.parse(json['created_at'] as String),
     );
   }
 
+  // All fields
   Map<String, dynamic> toJson() {
     return {
       'id': id,
+      'full_name': displayName,
       'email': email,
-      'display_name': displayName,
-      'photo_url': photoUrl,
-      'phone_number': phoneNumber,
-      'is_email_verified': isEmailVerified,
+      'phone': phoneNumber,
+      'avatar_url': photoUrl,
+      'date_of_birth': dateOfBirth?.toIso8601String().split('T').first,
+      'gender': gender,
+      'blood_type': bloodType,
       'created_at': createdAt.toIso8601String(),
     };
   }
 
-  UserModel copyWith({
-    String? id,
-    String? email,
-    String? displayName,
-    String? photoUrl,
-    String? phoneNumber,
-    bool? isEmailVerified,
-    DateTime? createdAt,
-  }) {
-    return UserModel(
-      id: id ?? this.id,
-      email: email ?? this.email,
-      displayName: displayName ?? this.displayName,
-      photoUrl: photoUrl ?? this.photoUrl,
-      phoneNumber: phoneNumber ?? this.phoneNumber,
-      isEmailVerified: isEmailVerified ?? this.isEmailVerified,
-      createdAt: createdAt ?? this.createdAt,
-    );
+  // Editable profile fields only
+  Map<String, dynamic> toUpdateJson() {
+    return {
+      'full_name': displayName,
+      'phone': phoneNumber,
+      'date_of_birth': dateOfBirth?.toIso8601String().split('T').first,
+      'gender': gender,
+      'blood_type': bloodType,
+    };
   }
 }
