@@ -1,4 +1,7 @@
 import 'package:get_it/get_it.dart';
+import 'package:medical_app/core/services/local_storage_service/local_database.dart';
+import 'package:medical_app/core/services/local_storage_service/local_storage_service.dart';
+import 'package:medical_app/core/services/local_storage_service/local_storage_service_impl.dart';
 import 'package:medical_app/core/services/network/auth_client.dart';
 import 'package:medical_app/core/services/network/auth_client_impl.dart';
 import 'package:medical_app/core/services/network/database_client.dart';
@@ -93,11 +96,14 @@ import 'package:medical_app/feature/profile/domain/usecase/get_profile_usecase.d
 import 'package:medical_app/feature/profile/domain/usecase/update_profile_usecase.dart';
 import 'package:medical_app/feature/profile/domain/usecase/upload_profile_image_usecase.dart';
 import 'package:medical_app/feature/profile/presentaion/cubit/profile_cubit.dart';
+import 'package:medical_app/feature/specialties/data/datasources/specialty_local_data_source.dart';
+import 'package:medical_app/feature/specialties/data/datasources/specialty_local_data_source_impl.dart';
 import 'package:medical_app/feature/specialties/data/datasources/specialty_remote_data_source.dart';
 import 'package:medical_app/feature/specialties/data/datasources/specialty_remote_data_source_impl.dart';
 import 'package:medical_app/feature/specialties/data/repo/specialty_repository_impl.dart';
 import 'package:medical_app/feature/specialties/domain/repo/specialty_repository.dart';
 import 'package:medical_app/feature/specialties/domain/usecase/get_specialties_usecase.dart';
+import 'package:medical_app/feature/specialties/domain/usecase/watch_specialties_use_case.dart';
 import 'package:medical_app/feature/specialties/presentation/cubit/specialty_cubit.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -120,6 +126,12 @@ Future<void> serviceLocator() async {
   // Storage Client
   di.registerLazySingleton<StorageClient>(
     () => StorageClientImpl(Supabase.instance.client.storage),
+  );
+
+  di.registerLazySingleton<LocalDatabase>(() => LocalDatabase());
+
+  di.registerLazySingleton<LocalStorageService>(
+    () => LocalStorageServiceImpl(di<LocalDatabase>()),
   );
 
   // Sign In
@@ -218,16 +230,30 @@ Future<void> serviceLocator() async {
     () => SpecialtyRemoteDataSourceImpl(di<DatabaseClient>()),
   );
 
+  di.registerLazySingleton<SpecialtyLocalDataSource>(
+    () => SpecialtyLocalDataSourceImpl(di<LocalStorageService>()),
+  );
+
   di.registerLazySingleton<SpecialtyRepository>(
-    () => SpecialtyRepositoryImpl(di<SpecialtyRemoteDataSource>()),
+    () => SpecialtyRepositoryImpl(
+      di<SpecialtyRemoteDataSource>(),
+      di<SpecialtyLocalDataSource>(),
+    ),
   );
 
   di.registerLazySingleton<GetSpecialtiesUseCase>(
     () => GetSpecialtiesUseCase(di<SpecialtyRepository>()),
   );
 
+  di.registerLazySingleton<WatchSpecialtiesUseCase>(
+    () => WatchSpecialtiesUseCase(di<SpecialtyRepository>()),
+  );
+
   di.registerFactory<SpecialtyCubit>(
-    () => SpecialtyCubit(di<GetSpecialtiesUseCase>()),
+    () => SpecialtyCubit(
+      di<GetSpecialtiesUseCase>(),
+      di<WatchSpecialtiesUseCase>(),
+    ),
   );
 
   // Doctor
@@ -421,3 +447,4 @@ Future<void> serviceLocator() async {
     () => CreateConversationCubit(di<CreateConversationUseCase>()),
   );
 }
+
