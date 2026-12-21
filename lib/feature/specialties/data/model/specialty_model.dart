@@ -14,4 +14,8 @@ class SpecialtyModel extends SpecialtyEntity {
       imageUrl: json['image_url'] as String?,
     );
   }
+
+  Map<String, dynamic> toJson() {
+    return {'id': id, 'name': name, 'image_url': imageUrl};
+  }
 }
