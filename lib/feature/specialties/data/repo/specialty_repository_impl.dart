@@ -37,10 +37,11 @@ class SpecialtyRepositoryImpl extends BaseRepository<List<SpecialtyEntity>>
 
         emit(specialties);
 
-        _refreshSpecialties();
+        unawaited(_refreshSpecialties());
 
         return Right(specialties);
       }
+
       final specialties = await _fetchAndCacheSpecialties();
 
       return Right(specialties);

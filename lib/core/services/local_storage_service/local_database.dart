@@ -6,14 +6,29 @@ class LocalDatabase {
   static const int _databaseVersion = 1;
 
   Database? _database;
+  Future<Database>? _openingDatabase;
 
   Future<Database> get database async {
     if (_database != null) return _database!;
 
+    if (_openingDatabase != null) {
+      return await _openingDatabase!;
+    }
+
+    _openingDatabase = _initDatabase();
+    try {
+      _database = await _openingDatabase;
+      return _database!;
+    } finally {
+      _openingDatabase = null;
+    }
+  }
+
+  Future<Database> _initDatabase() async {
     final databasePath = await getDatabasesPath();
     final path = join(databasePath, _databaseName);
 
-    _database = await openDatabase(
+    return await openDatabase(
       path,
       version: _databaseVersion,
       onCreate: (db, version) async {
@@ -26,12 +41,11 @@ class LocalDatabase {
         ''');
       },
     );
-
-    return _database!;
   }
 
   Future<void> close() async {
     await _database?.close();
     _database = null;
+    _openingDatabase = null;
   }
 }

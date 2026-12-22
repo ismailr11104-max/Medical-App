@@ -17,25 +17,40 @@ class SpecialtyCubit extends Cubit<SpecialtyState> {
   Future<void> getSpecialties() async {
     emit(const SpecialtyLoading());
 
-    _subscription ??= _watchSpecialtiesUseCase().listen((specialties) {
-      if (isClosed) return;
+    _subscription ??= _watchSpecialtiesUseCase().listen(
+      (specialties) {
+        if (isClosed) return;
 
-      emit(SpecialtySuccess(specialties));
-    });
+        emit(SpecialtySuccess(specialties));
+      },
+      onError: (error) {
+        if (isClosed) return;
+
+        if (state is! SpecialtySuccess) {
+          emit(SpecialtyError(error.toString()));
+        }
+      },
+    );
 
     final result = await _getSpecialtiesUseCase();
 
     if (isClosed) return;
 
-    result.fold((failure) {
-      emit(SpecialtyError(failure.message));
-    }, (_) {});
+    result.fold(
+      (failure) {
+        if (state is! SpecialtySuccess) {
+          emit(SpecialtyError(failure.message));
+        }
+      },
+      (specialties) {
+        emit(SpecialtySuccess(specialties));
+      },
+    );
   }
 
   @override
-  Future<void> close() {
-    _subscription?.cancel();
+  Future<void> close() async {
+    await _subscription?.cancel();
     return super.close();
   }
 }
-

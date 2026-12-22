@@ -37,11 +37,13 @@ class LocalStorageServiceImpl implements LocalStorageService {
 
     if (result.isEmpty) return null;
 
-    final decoded = jsonDecode(result.first['data'] as String);
+    try {
+      final decoded = jsonDecode(result.first['data'] as String);
 
-    return List<Map<String, dynamic>>.from(
-      decoded.map((item) => Map<String, dynamic>.from(item)),
-    );
+      return List.from(decoded.map((item) => Map<String, dynamic>.from(item)));
+    } catch (_) {
+      return null;
+    }
   }
 
   @override
@@ -56,5 +58,24 @@ class LocalStorageServiceImpl implements LocalStorageService {
     final db = await localDatabase.database;
 
     await db.delete('local_cache');
+  }
+
+  @override
+  Future<void> saveItem({
+    required String key,
+    required Map<String, dynamic> data,
+  }) async {
+    await saveData(key: key, data: [data]);
+  }
+
+  @override
+  Future<Map<String, dynamic>?> getItem(String key) async {
+    final data = await getData(key);
+
+    if (data == null || data.isEmpty) {
+      return null;
+    }
+
+    return data.first;
   }
 }
