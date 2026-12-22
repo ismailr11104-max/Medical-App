@@ -4,7 +4,14 @@ abstract class LocalStorageService {
     required List<Map<String, dynamic>> data,
   });
 
-  Future<List<Map<String, dynamic>>?> getData(String key,);
+  Future<List<Map<String, dynamic>>?> getData(String key);
+
+  Future<void> saveItem({
+    required String key,
+    required Map<String, dynamic> data,
+  });
+
+  Future<Map<String, dynamic>?> getItem(String key);
 
   Future<void> removeData(String key);
 

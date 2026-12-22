@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:medical_app/core/widgets/doctor_list_view.dart';
-import 'package:medical_app/feature/doctors/presentation/cubit/search_doctor_cubit/search_doctor_cubit.dart';
+import 'package:medical_app/feature/doctors/presentation/cubit/search_doctor/search_doctor_cubit.dart';
 
 class SearchDoctorResults extends StatelessWidget {
   const SearchDoctorResults({super.key});

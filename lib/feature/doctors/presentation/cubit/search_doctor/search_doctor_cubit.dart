@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:medical_app/core/entities/doctor_entity.dart';
 import 'package:medical_app/feature/doctors/domain/usecase/search_doctors_usecase.dart';
@@ -18,7 +19,6 @@ class SearchDoctorCubit extends Cubit<SearchDoctorState> {
   void searchDoctors(String query) {
     _debounce?.cancel();
 
-    // تجاهل أي نتيجة من طلب بحث سابق.
     final requestId = ++_requestId;
     final searchQuery = query.trim();
 

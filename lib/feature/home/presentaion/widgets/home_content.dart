@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:medical_app/core/utils/app_colors.dart';
 import 'package:medical_app/core/utils/app_text_styles.dart';
 import 'package:medical_app/core/widgets/custom_search_field.dart';
-import 'package:medical_app/feature/doctors/presentation/cubit/search_doctor_cubit/search_doctor_cubit.dart';
+import 'package:medical_app/feature/doctors/presentation/cubit/search_doctor/search_doctor_cubit.dart';
 import 'package:medical_app/feature/home/presentaion/widgets/home_banner..dart';
 import 'package:medical_app/feature/home/presentaion/widgets/search_doctor_results.dart';
 
