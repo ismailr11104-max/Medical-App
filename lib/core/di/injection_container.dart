@@ -74,18 +74,27 @@ import 'package:medical_app/feature/doctor_details/data/repo/doctor_details_repo
 import 'package:medical_app/feature/doctor_details/domain/repo/doctor_details_repository.dart';
 import 'package:medical_app/feature/doctor_details/domain/usecase/get_doctor_details.dart';
 import 'package:medical_app/feature/doctor_details/presentation/cubit/doctor_details_cubit.dart';
-import 'package:medical_app/feature/doctors/data/datasources/doctor_remote_data_source.dart';
-import 'package:medical_app/feature/doctors/data/datasources/doctor_remote_data_source_impl.dart';
-import 'package:medical_app/feature/doctors/data/repo/doctor_repository_impl.dart';
-import 'package:medical_app/feature/doctors/domain/repo/doctor_repository.dart';
-import 'package:medical_app/feature/doctors/domain/usecase/get_doctor_by_id_usecase.dart';
+import 'package:medical_app/feature/doctors/data/datasources/local/specialty_doctors_local_data_source.dart';
+import 'package:medical_app/feature/doctors/data/datasources/local/specialty_doctors_local_data_source_impl.dart';
+import 'package:medical_app/feature/doctors/data/datasources/local/top_rated_doctors_local_data_source.dart';
+import 'package:medical_app/feature/doctors/data/datasources/local/top_rated_doctors_local_data_source_impl.dart';
+import 'package:medical_app/feature/doctors/data/datasources/remote/search_doctors_remote_data_source.dart';
+import 'package:medical_app/feature/doctors/data/datasources/remote/search_doctors_remote_data_source_impl.dart';
+import 'package:medical_app/feature/doctors/data/datasources/remote/specialty_doctors_remote_data_source.dart';
+import 'package:medical_app/feature/doctors/data/datasources/remote/specialty_doctors_remote_data_source_impl.dart';
+import 'package:medical_app/feature/doctors/data/datasources/remote/top_rated_doctors_remote_data_source.dart';
+import 'package:medical_app/feature/doctors/data/datasources/remote/top_rated_doctors_remote_data_source_impl.dart';
+import 'package:medical_app/feature/doctors/data/repo/search_doctors_repository_impl.dart';
+import 'package:medical_app/feature/doctors/data/repo/specialty_doctors_repository_impl.dart';
+import 'package:medical_app/feature/doctors/data/repo/top_rated_doctors_repository_impl.dart';
+import 'package:medical_app/feature/doctors/domain/repo/search_doctors_repository.dart';
+import 'package:medical_app/feature/doctors/domain/repo/top_rated_doctors_repository.dart';
 import 'package:medical_app/feature/doctors/domain/usecase/get_doctors_by_specialty_usecase.dart';
-import 'package:medical_app/feature/doctors/domain/usecase/get_doctors_usecase.dart';
 import 'package:medical_app/feature/doctors/domain/usecase/get_top_rated_doctors_usecase.dart';
 import 'package:medical_app/feature/doctors/domain/usecase/search_doctors_usecase.dart';
 import 'package:medical_app/feature/doctors/presentation/cubit/cubit_top_doctor/top_doctor_cubit.dart';
-import 'package:medical_app/feature/doctors/presentation/cubit/doctor_cubit.dart';
-import 'package:medical_app/feature/doctors/presentation/cubit/search_doctor_cubit/search_doctor_cubit.dart';
+import 'package:medical_app/feature/doctors/presentation/cubit/search_doctor/search_doctor_cubit.dart';
+import 'package:medical_app/feature/doctors/presentation/cubit/specialty_doctors/specialty_doctors_cubit.dart';
 import 'package:medical_app/feature/profile/data/datasource/profile_remote_data_source.dart';
 import 'package:medical_app/feature/profile/data/datasource/profile_remote_data_source_impl.dart';
 import 'package:medical_app/feature/profile/data/datasource/profile_storage_data_source.dart';
@@ -106,6 +115,8 @@ import 'package:medical_app/feature/specialties/domain/usecase/get_specialties_u
 import 'package:medical_app/feature/specialties/domain/usecase/watch_specialties_use_case.dart';
 import 'package:medical_app/feature/specialties/presentation/cubit/specialty_cubit.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../../feature/doctors/domain/repo/specialty_doctors_repository.dart';
 
 final GetIt di = GetIt.instance;
 
@@ -256,48 +267,30 @@ Future<void> serviceLocator() async {
     ),
   );
 
-  // Doctor
-  di.registerLazySingleton<DoctorRemoteDataSource>(
-    () => DoctorRemoteDataSourceImpl(di<DatabaseClient>()),
+  // Doctors
+
+  // Specialty Doctors
+  di.registerLazySingleton<SpecialtyDoctorsRemoteDataSource>(
+    () => SpecialtyDoctorsRemoteDataSourceImpl(di<DatabaseClient>()),
   );
 
-  di.registerLazySingleton<DoctorRepository>(
-    () => DoctorRepositoryImpl(di<DoctorRemoteDataSource>()),
+  di.registerLazySingleton<SpecialtyDoctorsLocalDataSource>(
+    () => SpecialtyDoctorsLocalDataSourceImpl(di<LocalStorageService>()),
   );
 
-  di.registerLazySingleton<GetDoctorsUseCase>(
-    () => GetDoctorsUseCase(di<DoctorRepository>()),
+  // Search Doctors
+  di.registerLazySingleton<SearchDoctorsRemoteDataSource>(
+    () => SearchDoctorsRemoteDataSourceImpl(di<DatabaseClient>()),
   );
 
-  di.registerLazySingleton<GetDoctorsBySpecialtyUseCase>(
-    () => GetDoctorsBySpecialtyUseCase(di<DoctorRepository>()),
+  di.registerLazySingleton<TopRatedDoctorsRemoteDataSource>(
+    () => TopRatedDoctorsRemoteDataSourceImpl(di<DatabaseClient>()),
   );
 
-  di.registerLazySingleton<GetDoctorByIdUseCase>(
-    () => GetDoctorByIdUseCase(di<DoctorRepository>()),
+  di.registerLazySingleton<TopRatedDoctorsLocalDataSource>(
+    () => TopRatedDoctorsLocalDataSourceImpl(di<LocalStorageService>()),
   );
 
-  di.registerLazySingleton<SearchDoctorsUseCase>(
-    () => SearchDoctorsUseCase(di<DoctorRepository>()),
-  );
-
-  di.registerLazySingleton<GetTopRatedDoctorsUseCase>(
-    () => GetTopRatedDoctorsUseCase(di<DoctorRepository>()),
-  );
-
-  di.registerFactory(() => TopDoctorCubit(di()));
-
-  di.registerFactory(() => SearchDoctorCubit(di()));
-
-  di.registerFactory<DoctorCubit>(
-    () => DoctorCubit(
-      di<GetDoctorsUseCase>(),
-      di<GetDoctorsBySpecialtyUseCase>(),
-      di<GetDoctorByIdUseCase>(),
-    ),
-  );
-
-  // Doctor Details
   di.registerLazySingleton<DoctorDetailsRemoteDataSource>(
     () => DoctorDetailsRemoteDataSourceImpl(di<DatabaseClient>()),
   );
@@ -306,15 +299,61 @@ Future<void> serviceLocator() async {
     () => DoctorDetailsRepositoryImpl(di<DoctorDetailsRemoteDataSource>()),
   );
 
+  di.registerLazySingleton<SpecialtyDoctorsRepository>(
+    () => SpecialtyDoctorsRepositoryImpl(
+      di<SpecialtyDoctorsRemoteDataSource>(),
+      di<SpecialtyDoctorsLocalDataSource>(),
+    ),
+  );
+
+  di.registerLazySingleton<SearchDoctorsRepository>(
+    () => SearchDoctorsRepositoryImpl(di<SearchDoctorsRemoteDataSource>()),
+  );
+
+  di.registerLazySingleton<TopRatedDoctorsRepository>(
+    () => TopRatedDoctorsRepositoryImpl(
+      di<TopRatedDoctorsRemoteDataSource>(),
+      di<TopRatedDoctorsLocalDataSource>(),
+    ),
+  );
+
+  di.registerLazySingleton<GetSpecialtyDoctorsUseCase>(
+    () => GetSpecialtyDoctorsUseCase(di<SpecialtyDoctorsRepository>()),
+  );
+
   di.registerLazySingleton<GetDoctorDetailsUseCase>(
     () => GetDoctorDetailsUseCase(di<DoctorDetailsRepository>()),
+  );
+
+  di.registerLazySingleton<SearchDoctorsUseCase>(
+    () => SearchDoctorsUseCase(di<SearchDoctorsRepository>()),
+  );
+
+  di.registerLazySingleton<GetTopRatedDoctorsUseCase>(
+    () => GetTopRatedDoctorsUseCase(di<TopRatedDoctorsRepository>()),
+  );
+
+  di.registerFactory<SpecialtyDoctorsCubit>(
+    () => SpecialtyDoctorsCubit(
+      di<GetSpecialtyDoctorsUseCase>(),
+      di<SpecialtyDoctorsRepository>(),
+    ),
   );
 
   di.registerFactory<DoctorDetailsCubit>(
     () => DoctorDetailsCubit(di<GetDoctorDetailsUseCase>()),
   );
 
-  // Booking
+  di.registerFactory<SearchDoctorCubit>(
+    () => SearchDoctorCubit(di<SearchDoctorsUseCase>()),
+  );
+  di.registerFactory<TopDoctorCubit>(
+    () => TopDoctorCubit(
+      di<GetTopRatedDoctorsUseCase>(),
+      di<TopRatedDoctorsRepository>(),
+    ),
+  );
+
   // Create Appointment
   di.registerLazySingleton<BookingRemoteDataSource>(
     () => BookingRemoteDataSourceImpl(di<DatabaseClient>()),
@@ -447,4 +486,3 @@ Future<void> serviceLocator() async {
     () => CreateConversationCubit(di<CreateConversationUseCase>()),
   );
 }
-

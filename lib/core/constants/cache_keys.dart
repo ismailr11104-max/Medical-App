@@ -10,4 +10,7 @@ abstract final class CacheKeys {
   static const String appointments = 'appointments';
   static const String conversations = 'conversations';
   static const String messages = 'messages';
+  static const String specialtyDoctors = 'specialty_doctors';
+  static const String doctorDetails = 'doctor_details';
+  static const String searchDoctors = 'search_doctors';
 }

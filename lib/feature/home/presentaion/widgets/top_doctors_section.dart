@@ -4,7 +4,6 @@ import 'package:medical_app/core/widgets/doctor_card.dart';
 import 'package:medical_app/feature/booking/presentation/cubit/my_appointments/my_appointments_cubit.dart';
 import 'package:medical_app/feature/doctor_details/presentation/screens/doctor_details_view.dart';
 import 'package:medical_app/feature/doctors/presentation/cubit/cubit_top_doctor/top_doctor_cubit.dart';
-import 'package:medical_app/feature/doctors/presentation/cubit/doctor_state.dart';
 import 'package:medical_app/feature/doctors/presentation/screens/top_doctor_view.dart';
 
 import 'section_header.dart';
@@ -27,7 +26,7 @@ class TopDoctorsSection extends StatelessWidget {
 
         BlocBuilder<TopDoctorCubit, TopDoctorState>(
           builder: (context, state) {
-            if (state is DoctorLoading) {
+            if (state is TopDoctorLoading) {
               return const Center(child: CircularProgressIndicator());
             }
 

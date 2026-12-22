@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:medical_app/feature/doctors/presentation/cubit/doctor_cubit.dart';
+import 'package:medical_app/feature/doctors/presentation/cubit/specialty_doctors/specialty_doctors_cubit.dart';
 import 'package:medical_app/feature/home/presentaion/widgets/section_header.dart';
+import 'package:medical_app/feature/specialties/domain/entities/specialty_entity.dart';
 import 'package:medical_app/feature/specialties/presentation/cubit/specialty_cubit.dart';
 import 'package:medical_app/feature/specialties/presentation/cubit/specialty_state.dart';
 
@@ -19,23 +20,21 @@ class HomeCategories extends StatelessWidget {
         SectionHeader(title: 'Specialties', onActionTap: () {}),
 
         BlocConsumer<SpecialtyCubit, SpecialtyState>(
-          listenWhen: (previous, current) {
-            if (current is! SpecialtySuccess) return false;
-
-            if (current.specialties.isEmpty) return false;
-
-            if (previous is SpecialtySuccess &&
-                previous.specialties.isNotEmpty) {
-              return previous.specialties.first.id !=
-                  current.specialties.first.id;
-            }
-
-            return true;
-          },
           listener: (context, state) {
             if (state is SpecialtySuccess) {
-              context.read<DoctorCubit>().getDoctorsBySpecialty(
-                state.specialties.first.id,
+              final List<SpecialtyEntity> specialties =
+                  List<SpecialtyEntity>.of(state.specialties);
+
+              if (specialties.isEmpty) return;
+
+              final generalMedicine = specialties.firstWhere(
+                (specialty) =>
+                    specialty.name.toLowerCase() == 'general medicine',
+                orElse: () => specialties.first,
+              );
+
+              context.read<SpecialtyDoctorsCubit>().getDoctorsBySpecialty(
+                generalMedicine.id,
               );
             }
           },
@@ -66,9 +65,9 @@ class HomeCategories extends StatelessWidget {
 
                     return CategoryItem(
                       onTap: () {
-                        context.read<DoctorCubit>().getDoctorsBySpecialty(
-                          specialty.id,
-                        );
+                        context
+                            .read<SpecialtyDoctorsCubit>()
+                            .getDoctorsBySpecialty(specialty.id);
                       },
                       title: specialty.name,
                       image: specialty.imageUrl ?? '',
@@ -88,6 +87,4 @@ class HomeCategories extends StatelessWidget {
       ],
     );
   }
-}
-
 }
