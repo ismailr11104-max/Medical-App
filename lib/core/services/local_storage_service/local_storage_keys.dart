@@ -7,4 +7,7 @@ abstract final class LocalStorageKeys {
   static String conversations(String userId) => 'conversations_$userId';
 
   static String messages(String conversationId) => 'messages_$conversationId';
+
+  static String bookedTimes(String doctorId, String dateOnly) =>
+      'booked_times_${doctorId}_$dateOnly';
 }

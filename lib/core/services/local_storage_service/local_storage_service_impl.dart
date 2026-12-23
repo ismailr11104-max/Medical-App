@@ -11,10 +11,7 @@ class LocalStorageServiceImpl implements LocalStorageService {
   LocalStorageServiceImpl(this.localDatabase);
 
   @override
-  Future<void> saveData({
-    required String key,
-    required List<Map<String, dynamic>> data,
-  }) async {
+  Future<void> saveData({required String key, required dynamic data}) async {
     final db = await localDatabase.database;
 
     await db.insert('local_cache', {

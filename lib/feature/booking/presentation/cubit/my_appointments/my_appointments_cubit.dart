@@ -56,7 +56,7 @@ class MyAppointmentsCubit extends Cubit<MyAppointmentsState> {
         );
       },
       (appointments) {
-        final sorted = [...appointments]
+        final sortedAppointments = [...appointments]
           ..sort((a, b) {
             final dateCompare = a.appointmentDate.compareTo(b.appointmentDate);
 
@@ -68,7 +68,7 @@ class MyAppointmentsCubit extends Cubit<MyAppointmentsState> {
         emit(
           state.copyWith(
             status: ResponseStatus.success,
-            appointments: sorted,
+            appointments: sortedAppointments,
             clearMessage: true,
           ),
         );
@@ -127,6 +127,7 @@ class MyAppointmentsCubit extends Cubit<MyAppointmentsState> {
             message: 'Appointment canceled successfully.',
           ),
         );
+        getMyAppointments();
       },
     );
   }
