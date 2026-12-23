@@ -1,10 +1,10 @@
 import 'package:dartz/dartz.dart';
 import 'package:medical_app/core/error/failures.dart';
 import 'package:medical_app/feature/chat/domain/entities/message_entity.dart';
-import 'package:medical_app/feature/chat/domain/repo/chat_repository.dart';
+import 'package:medical_app/feature/chat/domain/repo/messages_repository.dart';
 
 class WatchMessagesUseCase {
-  final ChatRepository _repository;
+  final MessagesRepository _repository;
 
   WatchMessagesUseCase(this._repository);
 

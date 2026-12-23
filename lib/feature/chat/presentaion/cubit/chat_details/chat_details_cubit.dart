@@ -16,7 +16,7 @@ class ChatDetailsCubit extends Cubit<ChatDetailsState> {
 
   StreamSubscription? _messagesSubscription;
 
-  List<MessageEntity> _messages = [];
+  final List<MessageEntity> _messages = [];
 
   ChatDetailsCubit(
     this._getMessagesUseCase,
@@ -36,9 +36,15 @@ class ChatDetailsCubit extends Cubit<ChatDetailsState> {
 
   // Initialize conversation.
   Future<void> initialize(String conversationId) async {
+    await stopWatchingMessages();
+
+    if (isClosed) return;
+
+    _messages.clear();
+
     await getMessages(conversationId);
 
-    if (isClosed || state is! ChatDetailsSuccess) return;
+    if (isClosed) return;
 
     await watchMessages(conversationId);
   }
@@ -47,18 +53,22 @@ class ChatDetailsCubit extends Cubit<ChatDetailsState> {
   Future<void> getMessages(String conversationId) async {
     emit(const ChatDetailsLoading());
 
-    _messages = [];
-
     final result = await _getMessagesUseCase(conversationId);
 
     if (isClosed) return;
 
-    result.fold((failure) => emit(ChatDetailsFailure(failure.message)), (
-      messages,
-    ) {
-      _messages = messages;
-      emit(ChatDetailsSuccess(List.unmodifiable(_messages)));
-    });
+    result.fold(
+      (failure) {
+        emit(ChatDetailsFailure(failure.message));
+      },
+      (messages) {
+        _messages
+          ..clear()
+          ..addAll(messages);
+
+        emit(ChatDetailsSuccess(List.unmodifiable(_messages)));
+      },
+    );
   }
 
   // Send patient message.
@@ -67,14 +77,16 @@ class ChatDetailsCubit extends Cubit<ChatDetailsState> {
     required String senderId,
     required String message,
   }) async {
-    if (message.trim().isEmpty) return;
+    final trimmedMessage = message.trim();
+
+    if (trimmedMessage.isEmpty) return;
 
     emit(ChatDetailsSending(List.unmodifiable(_messages)));
 
     final result = await _sendMessageUseCase(
       conversationId: conversationId,
       senderId: senderId,
-      message: message.trim(),
+      message: trimmedMessage,
     );
 
     if (isClosed) return;
@@ -97,7 +109,7 @@ class ChatDetailsCubit extends Cubit<ChatDetailsState> {
 
   // Watch new messages.
   Future<void> watchMessages(String conversationId) async {
-    await _messagesSubscription?.cancel();
+    await stopWatchingMessages();
 
     if (isClosed) return;
 
@@ -105,12 +117,15 @@ class ChatDetailsCubit extends Cubit<ChatDetailsState> {
       (result) {
         if (isClosed) return;
 
-        result.fold((failure) => emit(ChatDetailsFailure(failure.message)), (
-          newMessage,
-        ) {
-          _addMessage(newMessage);
-          emit(ChatDetailsSuccess(List.unmodifiable(_messages)));
-        });
+        result.fold(
+          (failure) {
+            emit(ChatDetailsFailure(failure.message));
+          },
+          (newMessage) {
+            _addMessage(newMessage);
+            emit(ChatDetailsSuccess(List.unmodifiable(_messages)));
+          },
+        );
       },
       onError: (error) {
         if (!isClosed) {
@@ -120,7 +135,7 @@ class ChatDetailsCubit extends Cubit<ChatDetailsState> {
     );
   }
 
-  // Add new message.
+  // Add new message without duplicates.
   void _addMessage(MessageEntity newMessage) {
     final exists = _messages.any((message) => message.id == newMessage.id);
 
