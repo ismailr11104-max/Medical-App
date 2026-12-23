@@ -1,7 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:medical_app/core/enums/response_status.dart';
 import 'package:medical_app/feature/auth/domain/use_cases/session_usecases.dart';
-
 import 'package:medical_app/feature/booking/domain/entities/appointment_entity.dart';
 import 'package:medical_app/feature/booking/domain/usecase/create_appointment_usecase.dart';
 import 'package:medical_app/feature/booking/domain/usecase/get_booked_times_usecase.dart';
@@ -19,7 +18,7 @@ class BookingCubit extends Cubit<BookingState> {
     this._getBookedTimesUseCase,
   ) : super(BookingState());
 
-  // Select appointment date and load booked times
+  // Select appointment date and load booked times.
   Future<void> selectDate({
     required DateTime date,
     required String doctorId,
@@ -37,8 +36,10 @@ class BookingCubit extends Cubit<BookingState> {
     await getBookedTimes(doctorId: doctorId, appointmentDate: date);
   }
 
-  // Select appointment time
+  // Select appointment time.
   void selectTime(String time) {
+    if (state.status == ResponseStatus.loading) return;
+
     if (state.bookedTimes.contains(time)) return;
 
     emit(
@@ -50,15 +51,19 @@ class BookingCubit extends Cubit<BookingState> {
     );
   }
 
-  // Get booked appointment times
+  // Get booked appointment times.
   Future<void> getBookedTimes({
     required String doctorId,
     required DateTime appointmentDate,
   }) async {
+    emit(state.copyWith(status: ResponseStatus.loading, message: null));
+
     final result = await _getBookedTimesUseCase(
       doctorId: doctorId,
       appointmentDate: appointmentDate,
     );
+
+    if (isClosed) return;
 
     result.fold(
       (failure) {
@@ -81,7 +86,7 @@ class BookingCubit extends Cubit<BookingState> {
     );
   }
 
-  // Create appointment
+  // Create appointment.
   Future<void> createAppointment({required String doctorId}) async {
     if (state.status == ResponseStatus.loading) return;
 
@@ -107,20 +112,7 @@ class BookingCubit extends Cubit<BookingState> {
 
     final userResult = _getCurrentUserIdUseCase();
 
-    if (userResult.isLeft()) {
-      userResult.fold(
-        (failure) => emit(
-          state.copyWith(
-            status: ResponseStatus.error,
-            message: failure.message,
-          ),
-        ),
-        (_) {},
-      );
-      return;
-    }
-
-    final patientId = userResult.getOrElse(() => null);
+    final patientId = userResult.fold<String?>((failure) => null, (id) => id);
 
     if (patientId == null) {
       emit(
@@ -132,7 +124,7 @@ class BookingCubit extends Cubit<BookingState> {
       return;
     }
 
-    final selectedDate = state.selectedDate;
+    final selectedDate = state.selectedDate!;
     final selectedTime = state.selectedTime!;
 
     emit(state.copyWith(status: ResponseStatus.loading, message: null));
@@ -143,6 +135,8 @@ class BookingCubit extends Cubit<BookingState> {
       appointmentDate: selectedDate,
       appointmentTime: selectedTime,
     );
+
+    if (isClosed) return;
 
     result.fold(
       (failure) {

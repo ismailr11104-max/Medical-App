@@ -31,9 +31,6 @@ class BookedTimesRemoteDataSourceImpl implements BookedTimesRemoteDataSource {
             .parse(time);
 
         return DateFormat('hh:mm a').format(parsedTime);
-        return DateFormat('hh:mm a').format(
-          DateFormat(time.length == 5 ? 'HH:mm' : 'HH:mm:ss').parse(time),
-        );
       }).toList();
     } on ServerException {
       rethrow;

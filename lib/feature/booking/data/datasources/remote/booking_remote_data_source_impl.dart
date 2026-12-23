@@ -2,7 +2,7 @@ import 'package:medical_app/core/constants/table_names.dart';
 import 'package:medical_app/core/error/exceptions.dart';
 import 'package:medical_app/core/services/network/database_client.dart';
 import 'package:medical_app/core/utils/date_formatter.dart';
-import 'package:medical_app/feature/booking/data/datasources/booking_remote_data_source.dart';
+import 'package:medical_app/feature/booking/data/datasources/remote/booking_remote_data_source.dart';
 import 'package:medical_app/feature/booking/data/model/appointment_model.dart';
 
 class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
