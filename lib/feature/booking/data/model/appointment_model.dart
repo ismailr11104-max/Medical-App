@@ -37,4 +37,19 @@ class AppointmentModel extends AppointmentEntity {
           : null,
     );
   }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'patientId': patientId,
+      'doctorId': doctorId,
+      'appointmentDate': appointmentDate,
+      'appointmentTime': appointmentTime,
+      'status': status,
+      'notes': notes,
+      'createdAt': createdAt,
+      'updatedAt': updatedAt,
+      'doctor': doctor,
+    };
+  }
 }

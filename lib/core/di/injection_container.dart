@@ -42,10 +42,14 @@ import 'package:medical_app/feature/auth/presentation/cubit/session_auth/session
 import 'package:medical_app/feature/auth/presentation/cubit/sign_in_cubit/sign_in_cubit.dart';
 import 'package:medical_app/feature/auth/presentation/cubit/sign_up_cubit/sign_up_cubit.dart';
 import 'package:medical_app/feature/auth/presentation/cubit/social_cubit/social_auth_cubit.dart';
-import 'package:medical_app/feature/booking/data/datasources/booked_times_remote_data_source.dart';
-import 'package:medical_app/feature/booking/data/datasources/booked_times_remote_data_source_impl.dart';
-import 'package:medical_app/feature/booking/data/datasources/booking_remote_data_source.dart';
-import 'package:medical_app/feature/booking/data/datasources/booking_remote_data_source_impl.dart';
+import 'package:medical_app/feature/booking/data/datasources/local/booked_times_local_data_source.dart';
+import 'package:medical_app/feature/booking/data/datasources/local/booked_times_local_data_source_impl.dart';
+import 'package:medical_app/feature/booking/data/datasources/local/booking_local_data_source.dart';
+import 'package:medical_app/feature/booking/data/datasources/local/booking_local_data_source_impl.dart';
+import 'package:medical_app/feature/booking/data/datasources/remote/booked_times_remote_data_source.dart';
+import 'package:medical_app/feature/booking/data/datasources/remote/booked_times_remote_data_source_impl.dart';
+import 'package:medical_app/feature/booking/data/datasources/remote/booking_remote_data_source.dart';
+import 'package:medical_app/feature/booking/data/datasources/remote/booking_remote_data_source_impl.dart';
 import 'package:medical_app/feature/booking/data/repo/booked_times_repository_impl.dart';
 import 'package:medical_app/feature/booking/data/repo/booking_repository_impl.dart';
 import 'package:medical_app/feature/booking/domain/repo/booked_times_repository.dart';
@@ -367,8 +371,13 @@ Future<void> serviceLocator() async {
     () => BookingRemoteDataSourceImpl(di<DatabaseClient>()),
   );
 
-  di.registerLazySingleton<BookingRepository>(
-    () => BookingRepositoryImpl(di<BookingRemoteDataSource>()),
+  // Booking Local Data Sources
+  di.registerLazySingleton<BookingLocalDataSource>(
+    () => BookingLocalDataSourceImpl(di<LocalStorageService>()),
+  );
+
+  di.registerLazySingleton<BookedTimesLocalDataSource>(
+    () => BookedTimesLocalDataSourceImpl(di<LocalStorageService>()),
   );
 
   di.registerLazySingleton<CreateAppointmentUseCase>(
@@ -380,8 +389,18 @@ Future<void> serviceLocator() async {
     () => BookedTimesRemoteDataSourceImpl(di<DatabaseClient>()),
   );
 
+  di.registerLazySingleton<BookingRepository>(
+    () => BookingRepositoryImpl(
+      di<BookingRemoteDataSource>(),
+      di<BookingLocalDataSource>(),
+    ),
+  );
+
   di.registerLazySingleton<BookedTimesRepository>(
-    () => BookedTimesRepositoryImpl(di<BookedTimesRemoteDataSource>()),
+    () => BookedTimesRepositoryImpl(
+      di<BookedTimesRemoteDataSource>(),
+      di<BookedTimesLocalDataSource>(),
+    ),
   );
 
   di.registerLazySingleton<GetBookedTimesUseCase>(
