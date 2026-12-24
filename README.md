@@ -470,7 +470,7 @@ This project was developed to strengthen practical skills in:
 ---
 
 ## 👨‍💻 Developer
-
+![img.png](img.png)
 **Ismail AbuShnanb**
 
 Flutter Developer | Mobile App Developer
