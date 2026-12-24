@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:medical_app/core/enums/response_status.dart';
+import 'package:medical_app/core/utils/app_colors.dart';
 import 'package:medical_app/core/utils/app_snackbar.dart';
+import 'package:medical_app/core/utils/app_text_styles.dart';
 import 'package:medical_app/feature/auth/presentation/cubit/session_auth/session_cubit.dart';
 import 'package:medical_app/feature/auth/presentation/screens/sign_in_view.dart';
 import 'package:medical_app/feature/profile/presentaion/cubit/profile_cubit.dart';
@@ -49,7 +51,7 @@ class ProfileBlocConsumer extends StatelessWidget {
         builder: (context, state) {
           if (state.status == ResponseStatus.loading && state.user == null) {
             return const Center(
-              child: CircularProgressIndicator(color: Colors.white),
+              child: CircularProgressIndicator(color: AppColors.background),
             );
           }
 
@@ -60,7 +62,9 @@ class ProfileBlocConsumer extends StatelessWidget {
                 children: [
                   Text(
                     state.message ?? 'Something went wrong',
-                    style: const TextStyle(color: Colors.white),
+                    style: AppTextStyles.regular14.copyWith(
+                      color: AppColors.background,
+                    ),
                   ),
                   const SizedBox(height: 12),
                   ElevatedButton(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:medical_app/core/utils/app_colors.dart';
+import 'package:medical_app/core/utils/app_text_styles.dart';
 import 'package:medical_app/core/widgets/custom_text_field.dart';
 
 class ProfileTextField extends StatelessWidget {
@@ -31,9 +32,7 @@ class ProfileTextField extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
+          style: AppTextStyles.semiBold14.copyWith(
             color: AppColors.textPrimary,
           ),
         ),

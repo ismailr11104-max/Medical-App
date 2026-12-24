@@ -16,6 +16,8 @@ class HealthStatsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final dividerColor = AppColors.background.withValues(alpha: 0.38);
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24),
       child: IntrinsicHeight(
@@ -27,13 +29,13 @@ class HealthStatsRow extends StatelessWidget {
               title: 'Blood Type',
               value: bloodType,
             ),
-            const VerticalDivider(color: Colors.white38, thickness: 1),
+            VerticalDivider(color: dividerColor, thickness: 1),
             _HealthStatItem(
               icon: Icons.person_outline,
               title: 'Gender',
               value: gender,
             ),
-            const VerticalDivider(color: Colors.white38, thickness: 1),
+            VerticalDivider(color: dividerColor, thickness: 1),
             _HealthStatItem(
               icon: Icons.cake_outlined,
               title: 'Age',
@@ -65,7 +67,9 @@ class _HealthStatItem extends StatelessWidget {
         const SizedBox(height: 6),
         Text(
           title,
-          style: AppTextStyles.regular10.copyWith(color: Colors.white70),
+          style: AppTextStyles.regular10.copyWith(
+            color: AppColors.background.withValues(alpha: 0.7),
+          ),
         ),
         const SizedBox(height: 2),
         Text(

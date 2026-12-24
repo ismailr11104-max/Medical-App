@@ -51,7 +51,6 @@ class ResetPasswordCubitView extends StatelessWidget {
       builder: (context, state) {
         final cubit = context.read<PasswordResetCubit>();
         return Scaffold(
-          backgroundColor: Colors.white,
           appBar: CustomAppBar(title: _getAppBarTitle(cubit.step)),
           body: ResetPasswordBody(state: state),
         );

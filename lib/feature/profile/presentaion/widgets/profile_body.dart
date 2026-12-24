@@ -26,7 +26,7 @@ class ProfileBody extends StatelessWidget {
               AppImages.component,
               width: 280,
               colorFilter: ColorFilter.mode(
-                Colors.white.withValues(alpha: 0.12),
+                AppColors.background.withValues(alpha: 0.12),
                 BlendMode.srcIn,
               ),
             ),

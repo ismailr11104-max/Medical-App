@@ -2,6 +2,7 @@ import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:medical_app/core/services/local_storage_service/shared_preferences.dart';
+import 'package:medical_app/core/theme/app_theme.dart';
 import 'package:medical_app/feature/splash/splash_page.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -14,7 +15,7 @@ void main() async {
   await dotenv.load(fileName: '.env');
   await Supabase.initialize(
     url: dotenv.env['SUPABASEURL']!,
-    anonKey: dotenv.env['SUPABASEKEY']!,
+    publishableKey: dotenv.env['SUPABASEKEY']!,
   );
   await serviceLocator();
   await PrefsManager().init();
@@ -33,7 +34,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Flutter Demo',
+      theme: AppTheme.lightTheme,
       debugShowCheckedModeBanner: false,
+      locale: DevicePreview.locale(context),
       onGenerateRoute: onGenerateRoutes,
       home: SplashPage(),
     );

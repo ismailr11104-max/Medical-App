@@ -15,18 +15,16 @@ class ConversationsBody extends StatelessWidget {
     return Column(
       children: [
         const SizedBox(height: 18),
-
-        const Text('Message', style: AppTextStyles.bold20),
-
+        Text(
+          'Message',
+          style: AppTextStyles.bold20.copyWith(color: AppColors.textPrimary),
+        ),
         const SizedBox(height: 25),
-
         Expanded(
           child: BlocBuilder<ConversationsCubit, ConversationsState>(
             builder: (context, state) {
               if (state is ConversationsLoading) {
-                return const Center(
-                  child: CircularProgressIndicator(color: AppColors.primary),
-                );
+                return const Center(child: CircularProgressIndicator());
               }
 
               if (state is ConversationsFailure) {

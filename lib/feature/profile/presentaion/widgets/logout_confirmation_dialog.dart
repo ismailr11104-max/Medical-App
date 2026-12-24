@@ -47,19 +47,7 @@ class LogoutConfirmationDialog extends StatelessWidget {
                   Navigator.pop(context);
                   onConfirmLogout();
                 },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(30),
-                  ),
-                  elevation: 0,
-                ),
-                child: Text(
-                  'Log Out',
-                  style: AppTextStyles.semiBold16.copyWith(
-                    color: AppColors.background,
-                  ),
-                ),
+                child: const Text('Log Out'),
               ),
             ),
             const SizedBox(height: 12),

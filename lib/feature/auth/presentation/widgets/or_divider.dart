@@ -1,21 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:medical_app/core/utils/app_colors.dart';
+import 'package:medical_app/core/utils/app_text_styles.dart';
 
 class OrDivider extends StatelessWidget {
   const OrDivider({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Row(
+    return Row(
       children: [
-        Expanded(child: Divider(color: Color(0xFFE5E7EB), thickness: 1)),
+        const Expanded(child: Divider(color: AppColors.border, thickness: 1)),
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Text(
             'OR',
-            style: TextStyle(color: Color(0xFFA1A8B0), fontSize: 14),
+            style: AppTextStyles.regular14.copyWith(
+              color: AppColors.textSecondary,
+            ),
           ),
         ),
-        Expanded(child: Divider(color: Color(0xFFE5E7EB), thickness: 1)),
+        const Expanded(child: Divider(color: AppColors.border, thickness: 1)),
       ],
     );
   }

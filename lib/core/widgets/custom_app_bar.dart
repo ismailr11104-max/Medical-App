@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:medical_app/core/utils/app_text_styles.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
@@ -16,23 +15,13 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      backgroundColor: Colors.white,
-      elevation: 0,
-      centerTitle: true,
       leading: showBackButton
           ? IconButton(
-              icon: const Icon(
-                Icons.arrow_back_ios_new,
-                color: Colors.black,
-                size: 20,
-              ),
+              icon: const Icon(Icons.arrow_back_ios_new),
               onPressed: onBackPressed ?? () => Navigator.maybePop(context),
             )
           : null,
-      title: Text(
-        title,
-        style: AppTextStyles.bold18.copyWith(color: Colors.black),
-      ),
+      title: Text(title),
     );
   }
 

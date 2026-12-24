@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:medical_app/core/utils/app_colors.dart';
+import 'package:medical_app/core/utils/app_text_styles.dart';
 import 'package:medical_app/feature/booking/presentation/cubit/my_appointments/my_appointments_cubit.dart';
 
 import '../../../../core/enums/appointments_tap.dart';
 
 class AppointmentsTabs extends StatelessWidget {
   const AppointmentsTabs({super.key});
-
-  static const Color primaryColor = Color(0xFF159F91);
-  static const Color backgroundColor = Color(0xFFE8F3F1);
-  static const Color textColor = Color(0xFF18212F);
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +19,7 @@ class AppointmentsTabs extends StatelessWidget {
           margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
           height: 55,
           decoration: BoxDecoration(
-            color: backgroundColor,
+            color: AppColors.lightPrimary,
             borderRadius: BorderRadius.circular(11),
           ),
           child: Row(
@@ -69,18 +67,22 @@ class AppointmentsTabs extends StatelessWidget {
           curve: Curves.easeInOut,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: isSelected ? primaryColor : Colors.transparent,
+            color: isSelected ? AppColors.primary : Colors.transparent,
             borderRadius: BorderRadius.circular(10),
           ),
           child: Text(
             title,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
-              color: isSelected ? Colors.white : textColor,
-            ),
+            style:
+                (isSelected
+                        ? AppTextStyles.semiBold14
+                        : AppTextStyles.regular14)
+                    .copyWith(
+                      color: isSelected
+                          ? AppColors.background
+                          : AppColors.textPrimary,
+                    ),
           ),
         ),
       ),
