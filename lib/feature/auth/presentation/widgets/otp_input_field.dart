@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:medical_app/core/utils/app_colors.dart';
+import 'package:medical_app/core/utils/app_text_styles.dart';
 import 'package:pinput/pinput.dart';
 
 class OtpInputField extends StatelessWidget {
@@ -20,9 +21,11 @@ class OtpInputField extends StatelessWidget {
     final base = PinTheme(
       width: 48,
       height: 56,
-      textStyle: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+      textStyle: AppTextStyles.semiBold20.copyWith(
+        color: AppColors.textPrimary,
+      ),
       decoration: BoxDecoration(
-        border: Border.all(color: Colors.grey.shade300),
+        border: Border.all(color: AppColors.border),
         borderRadius: BorderRadius.circular(12),
       ),
     );

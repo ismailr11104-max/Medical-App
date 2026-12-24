@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:medical_app/core/utils/app_colors.dart';
+import 'package:medical_app/core/utils/app_text_styles.dart';
 import 'package:medical_app/core/widgets/custom_button.dart';
 
 class AuthStepLayout extends StatelessWidget {
@@ -28,10 +30,15 @@ class AuthStepLayout extends StatelessWidget {
         children: [
           Text(
             title,
-            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+            style: AppTextStyles.bold24.copyWith(color: AppColors.textPrimary),
           ),
           const SizedBox(height: 12),
-          Text(subtitle, style: const TextStyle(fontSize: 16)),
+          Text(
+            subtitle,
+            style: AppTextStyles.regular16.copyWith(
+              color: AppColors.textSecondary,
+            ),
+          ),
           const SizedBox(height: 32),
           child,
           const Spacer(),

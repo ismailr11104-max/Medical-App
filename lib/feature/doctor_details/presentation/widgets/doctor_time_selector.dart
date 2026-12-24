@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:medical_app/core/utils/app_colors.dart';
 import 'package:medical_app/core/utils/app_text_styles.dart';
 
 class DoctorTimeSelector extends StatelessWidget {
@@ -12,8 +13,6 @@ class DoctorTimeSelector extends StatelessWidget {
     required this.bookedTimes,
     required this.onTimeSelected,
   });
-
-  static const Color primaryColor = Color(0xFF199A8E);
 
   final List<String> times = const [
     '09:00 AM',
@@ -51,13 +50,13 @@ class DoctorTimeSelector extends StatelessWidget {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: isSelected
-                  ? primaryColor
+                  ? AppColors.primary
                   : isUnavailable
-                  ? const Color(0xFFF2F5F4)
-                  : Colors.white,
+                  ? AppColors.surface
+                  : AppColors.background,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: isSelected ? primaryColor : const Color(0xFFB9D9D5),
+                color: isSelected ? AppColors.primary : AppColors.border,
               ),
             ),
             child: Text(
@@ -65,10 +64,10 @@ class DoctorTimeSelector extends StatelessWidget {
               textAlign: TextAlign.center,
               style: AppTextStyles.medium12.copyWith(
                 color: isSelected
-                    ? Colors.white
+                    ? AppColors.background
                     : isUnavailable
-                    ? const Color(0xFFB0BDBA)
-                    : const Color(0xFF101623),
+                    ? AppColors.textSecondary
+                    : AppColors.textPrimary,
               ),
             ),
           ),

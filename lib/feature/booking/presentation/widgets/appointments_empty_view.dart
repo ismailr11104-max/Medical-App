@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:medical_app/core/utils/app_colors.dart';
+import 'package:medical_app/core/utils/app_text_styles.dart';
 
 class AppointmentsEmptyView extends StatelessWidget {
   const AppointmentsEmptyView({super.key});
@@ -15,18 +16,22 @@ class AppointmentsEmptyView extends StatelessWidget {
             Icon(
               Icons.calendar_month_outlined,
               size: 65,
-              color: AppColors.primary.withOpacity(0.5),
+              color: AppColors.primary.withValues(alpha: 0.5),
             ),
             const SizedBox(height: 16),
-            const Text(
+            Text(
               'No Appointments Found',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              style: AppTextStyles.bold18.copyWith(
+                color: AppColors.textPrimary,
+              ),
             ),
             const SizedBox(height: 8),
-            const Text(
+            Text(
               'You do not have any appointments in this category.',
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.grey, fontSize: 13),
+              style: AppTextStyles.regular13.copyWith(
+                color: AppColors.textSecondary,
+              ),
             ),
           ],
         ),

@@ -45,7 +45,7 @@ class HomeBanner extends StatelessWidget {
                   child: Text(
                     'Learn more',
                     style: AppTextStyles.semiBold12.copyWith(
-                      color: Colors.white,
+                      color: AppColors.background,
                     ),
                   ),
                 ),

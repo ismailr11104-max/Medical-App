@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:medical_app/core/utils/app_colors.dart';
 import 'package:medical_app/feature/booking/domain/entities/appointment_entity.dart';
 
 import 'appointment_actions.dart';
@@ -15,17 +16,15 @@ class AppointmentCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(17),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.background,
         borderRadius: BorderRadius.circular(11),
-        border: Border.all(color: const Color(0xFFDDEDEA), width: 1),
+        border: Border.all(color: AppColors.border, width: 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           AppointmentInfo(appointment: appointment),
-
           const SizedBox(height: 25),
-
           AppointmentActions(appointment: appointment),
         ],
       ),

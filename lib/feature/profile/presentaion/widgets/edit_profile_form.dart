@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:medical_app/core/enums/gender.dart';
 import 'package:medical_app/core/utils/app_colors.dart';
+import 'package:medical_app/core/utils/app_text_styles.dart';
 import 'package:medical_app/core/utils/app_validators.dart';
 import 'package:medical_app/core/widgets/custom_button.dart';
 import 'package:medical_app/feature/profile/presentaion/widgets/blood_type_dropdown.dart';
@@ -42,11 +43,7 @@ class EditProfileForm extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 10),
       child: Text(
         label,
-        style: const TextStyle(
-          color: AppColors.textPrimary,
-          fontSize: 14,
-          fontWeight: FontWeight.w600,
-        ),
+        style: AppTextStyles.semiBold14.copyWith(color: AppColors.textPrimary),
       ),
     );
   }
@@ -68,9 +65,7 @@ class EditProfileForm extends StatelessWidget {
             ),
             validator: AppValidators.validateName,
           ),
-
           const SizedBox(height: 22),
-
           ProfileTextField(
             label: 'Phone Number',
             hintText: 'Enter your phone number',
@@ -81,30 +76,19 @@ class EditProfileForm extends StatelessWidget {
               color: AppColors.textSecondary,
             ),
           ),
-
           const SizedBox(height: 22),
-
           DateOfBirthField(controller: dateController, onTap: onDateTap),
-
           const SizedBox(height: 22),
-
           _buildLabel('Gender'),
-
           GenderSelector(value: gender, onChanged: onGenderChanged),
-
           const SizedBox(height: 22),
-
           _buildLabel('Blood Type'),
-
           BloodTypeDropdown(value: bloodType, onChanged: onBloodTypeChanged),
-
           const SizedBox(height: 32),
-
           CustomButton(
             text: 'Save Changes',
             onPressed: onSubmit,
             isLoading: isLoading,
-            backgroundColor: AppColors.primary,
           ),
         ],
       ),

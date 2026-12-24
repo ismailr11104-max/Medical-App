@@ -22,7 +22,7 @@ class AuthSwitchRow extends StatelessWidget {
         Text(
           text,
           style: AppTextStyles.medium14.copyWith(
-            color: const Color(0xFF717784),
+            color: AppColors.textSecondary,
           ),
         ),
         GestureDetector(

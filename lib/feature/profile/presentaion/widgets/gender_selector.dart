@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:medical_app/core/enums/gender.dart';
 import 'package:medical_app/core/utils/app_colors.dart';
+import 'package:medical_app/core/utils/app_text_styles.dart';
 
 class GenderSelector extends StatelessWidget {
   final Gender? value;
@@ -62,7 +63,7 @@ class GenderSelector extends StatelessWidget {
               const SizedBox(height: 6),
               Text(
                 field.errorText!,
-                style: const TextStyle(color: AppColors.error, fontSize: 12),
+                style: AppTextStyles.regular12.copyWith(color: AppColors.error),
               ),
             ],
           ],

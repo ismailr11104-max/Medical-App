@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:medical_app/core/models/doctor_model.dart';
+import 'package:medical_app/core/utils/app_colors.dart';
 import 'package:medical_app/core/utils/app_text_styles.dart';
 
 class DoctorAboutSection extends StatefulWidget {
@@ -24,12 +25,10 @@ class _DoctorAboutSectionState extends State<DoctorAboutSection> {
         Text(
           'About',
           style: AppTextStyles.semiBold16.copyWith(
-            color: const Color(0xFF101623),
+            color: AppColors.textPrimary,
           ),
         ),
-
         const SizedBox(height: 10),
-
         AnimatedSize(
           duration: const Duration(milliseconds: 250),
           child: Text(
@@ -37,12 +36,11 @@ class _DoctorAboutSectionState extends State<DoctorAboutSection> {
             maxLines: isExpanded ? null : 3,
             overflow: isExpanded ? TextOverflow.visible : TextOverflow.ellipsis,
             style: AppTextStyles.regular12.copyWith(
-              color: const Color(0xFF7D8493),
+              color: AppColors.textSecondary,
               height: 1.7,
             ),
           ),
         ),
-
         const SizedBox(height: 4),
         GestureDetector(
           onTap: () {
@@ -52,9 +50,7 @@ class _DoctorAboutSectionState extends State<DoctorAboutSection> {
           },
           child: Text(
             isExpanded ? 'Read less' : 'Read more',
-            style: AppTextStyles.medium12.copyWith(
-              color: const Color(0xFF199A8E),
-            ),
+            style: AppTextStyles.medium12.copyWith(color: AppColors.primary),
           ),
         ),
       ],

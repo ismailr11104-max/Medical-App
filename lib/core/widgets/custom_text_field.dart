@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:medical_app/core/utils/app_colors.dart';
 import 'package:medical_app/core/utils/app_images.dart';
+import 'package:medical_app/core/utils/app_text_styles.dart';
 
 class CustomTextField extends StatefulWidget {
   final String hintText;
@@ -33,9 +35,6 @@ class _CustomTextFieldState extends State<CustomTextField> {
 
   @override
   Widget build(BuildContext context) {
-    const Color activeColor = Color(0xFF199A8E);
-    const Color inactiveColor = Color(0xFFA1A8B0);
-
     return TextFormField(
       controller: widget.controller,
       obscureText: widget.isPassword ? _obscureText : false,
@@ -44,20 +43,9 @@ class _CustomTextFieldState extends State<CustomTextField> {
       readOnly: widget.readOnly,
       onTap: widget.onTap,
       autovalidateMode: AutovalidateMode.onUserInteraction,
-      style: const TextStyle(
-        color: Color(0xFF101623),
-        fontSize: 16,
-        fontWeight: FontWeight.w500,
-      ),
+      style: AppTextStyles.medium16.copyWith(color: AppColors.textPrimary),
       decoration: InputDecoration(
         hintText: widget.hintText,
-        hintStyle: const TextStyle(color: inactiveColor, fontSize: 15),
-        filled: true,
-        fillColor: const Color(0xFFF9FAFB),
-        contentPadding: const EdgeInsets.symmetric(
-          vertical: 18,
-          horizontal: 20,
-        ),
         prefixIcon: Padding(
           padding: const EdgeInsetsDirectional.only(start: 20, end: 12),
           child: SizedBox(width: 24, height: 24, child: widget.prefixIcon),
@@ -76,7 +64,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
                     width: 24,
                     height: 24,
                     colorFilter: const ColorFilter.mode(
-                      inactiveColor,
+                      AppColors.textSecondary,
                       BlendMode.srcIn,
                     ),
                   ),
@@ -86,22 +74,6 @@ class _CustomTextFieldState extends State<CustomTextField> {
         suffixIconConstraints: const BoxConstraints(
           minWidth: 56,
           minHeight: 24,
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(30),
-          borderSide: const BorderSide(color: Color(0xFFE5E7EB), width: 1.2),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(30),
-          borderSide: const BorderSide(color: activeColor, width: 1.5),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(30),
-          borderSide: const BorderSide(color: Colors.red, width: 1.2),
-        ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(30),
-          borderSide: const BorderSide(color: Colors.red, width: 1.5),
         ),
       ),
     );

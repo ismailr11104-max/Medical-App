@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:medical_app/core/utils/app_colors.dart';
+import 'package:medical_app/core/utils/app_text_styles.dart';
 import 'package:medical_app/feature/chat/domain/entities/conversation_entity.dart';
 import 'package:medical_app/feature/chat/presentaion/cubit/chat_details/chat_details_cubit.dart';
 
@@ -56,8 +57,8 @@ class _MessageInputState extends State<MessageInput> {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
       decoration: const BoxDecoration(
-        color: Colors.white,
-        border: Border(top: BorderSide(color: Color(0xFFE8EEEE))),
+        color: AppColors.background,
+        border: Border(top: BorderSide(color: AppColors.border)),
       ),
       child: Row(
         children: [
@@ -69,12 +70,11 @@ class _MessageInputState extends State<MessageInput> {
               textCapitalization: TextCapitalization.sentences,
               decoration: InputDecoration(
                 hintText: 'Type your message...',
-                hintStyle: const TextStyle(
+                hintStyle: AppTextStyles.regular13.copyWith(
                   color: AppColors.textSecondary,
-                  fontSize: 13,
                 ),
                 filled: true,
-                fillColor: const Color(0xFFF7FAFA),
+                fillColor: AppColors.surface,
                 contentPadding: const EdgeInsets.symmetric(
                   horizontal: 18,
                   vertical: 12,
@@ -108,13 +108,13 @@ class _MessageInputState extends State<MessageInput> {
                   ? const Padding(
                       padding: EdgeInsets.all(13),
                       child: CircularProgressIndicator(
-                        color: Colors.white,
+                        color: AppColors.background,
                         strokeWidth: 2,
                       ),
                     )
                   : const Icon(
                       Icons.send_rounded,
-                      color: Colors.white,
+                      color: AppColors.background,
                       size: 21,
                     ),
             ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:medical_app/core/utils/app_colors.dart';
 
 class CustomNetworkImage extends StatelessWidget {
   const CustomNetworkImage({
@@ -43,7 +44,10 @@ class CustomNetworkImage extends StatelessWidget {
     return SizedBox(
       width: width,
       height: height,
-      child: const Icon(Icons.broken_image_outlined, color: Colors.grey),
+      child: const Icon(
+        Icons.broken_image_outlined,
+        color: AppColors.textSecondary,
+      ),
     );
   }
 }
