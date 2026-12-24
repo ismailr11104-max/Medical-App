@@ -30,8 +30,7 @@ class SearchDoctorsRepositoryImpl implements SearchDoctorsRepository {
 
       return Right(doctors);
     } catch (error) {
-      final exception = ErrorHandler.handle(error);
-      return Left(mapExceptionToFailure(exception));
+      return Left(ErrorHandler.handle(error));
     }
   }
 }

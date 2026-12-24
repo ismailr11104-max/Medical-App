@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter/foundation.dart';
-import 'package:medical_app/core/error/exceptions.dart';
+import 'package:medical_app/core/error/error_handler.dart';
 import 'package:medical_app/core/error/failures.dart';
 import 'package:medical_app/feature/booking/data/datasources/local/booking_local_data_source.dart';
 import 'package:medical_app/feature/booking/data/datasources/remote/booking_remote_data_source.dart';
@@ -30,12 +30,8 @@ class BookingRepositoryImpl implements BookingRepository {
       );
 
       return Right(response);
-    } on NetworkException catch (e) {
-      return Left(NetworkFailure(e.message));
-    } on AuthException catch (e) {
-      return Left(AuthFailure(e.message));
-    } on ServerException catch (e) {
-      return Left(ServerFailure(e.message));
+    } catch (e) {
+      return Left(ErrorHandler.handle(e));
     }
   }
 
@@ -49,12 +45,8 @@ class BookingRepositoryImpl implements BookingRepository {
       );
 
       return Right(response);
-    } on NetworkException catch (e) {
-      return Left(NetworkFailure(e.message));
-    } on AuthException catch (e) {
-      return Left(AuthFailure(e.message));
-    } on ServerException catch (e) {
-      return Left(ServerFailure(e.message));
+    } catch (e) {
+      return Left(ErrorHandler.handle(e));
     }
   }
 
@@ -70,35 +62,34 @@ class BookingRepositoryImpl implements BookingRepository {
       try {
         await _localDataSource.cacheAppointments(
           patientId,
-          appointments.map((appointment) => (appointment).toJson()).toList(),
+          appointments.map((appointment) => appointment.toJson()).toList(),
         );
       } catch (e) {
         debugPrint('Failed to cache appointments: $e');
       }
 
       return Right(appointments);
-    } on NetworkException catch (e) {
-      try {
-        final cachedAppointments = await _localDataSource.getCachedAppointments(
-          patientId,
-        );
+    } catch (e) {
+      final failure = ErrorHandler.handle(e);
 
-        if (cachedAppointments != null) {
-          final appointments = cachedAppointments
-              .map(AppointmentModel.fromJson)
-              .toList();
+      if (failure.code == 'network_error') {
+        try {
+          final cachedAppointments = await _localDataSource
+              .getCachedAppointments(patientId);
 
-          return Right(appointments);
+          if (cachedAppointments != null) {
+            final appointments = cachedAppointments
+                .map(AppointmentModel.fromJson)
+                .toList();
+
+            return Right(appointments);
+          }
+        } catch (cacheError) {
+          debugPrint('Failed to read appointments cache: $cacheError');
         }
-      } catch (e) {
-        debugPrint('Failed to read appointments cache: $e');
       }
 
-      return Left(NetworkFailure(e.message));
-    } on AuthException catch (e) {
-      return Left(AuthFailure(e.message));
-    } on ServerException catch (e) {
-      return Left(ServerFailure(e.message));
+      return Left(failure);
     }
   }
 }

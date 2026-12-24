@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter/foundation.dart';
-import 'package:medical_app/core/error/exceptions.dart';
+import 'package:medical_app/core/error/error_handler.dart';
 import 'package:medical_app/core/error/failures.dart';
 import 'package:medical_app/feature/booking/data/datasources/local/booked_times_local_data_source.dart';
 import 'package:medical_app/feature/booking/data/datasources/remote/booked_times_remote_data_source.dart';
@@ -34,25 +34,25 @@ class BookedTimesRepositoryImpl implements BookedTimesRepository {
       }
 
       return Right(response);
-    } on NetworkException catch (e) {
-      try {
-        final cachedTimes = await _localDataSource.getCachedBookedTimes(
-          doctorId: doctorId,
-          appointmentDate: appointmentDate,
-        );
+    } catch (e) {
+      final failure = ErrorHandler.handle(e);
 
-        if (cachedTimes != null) {
-          return Right(cachedTimes);
+      if (failure.code == 'network_error') {
+        try {
+          final cachedTimes = await _localDataSource.getCachedBookedTimes(
+            doctorId: doctorId,
+            appointmentDate: appointmentDate,
+          );
+
+          if (cachedTimes != null) {
+            return Right(cachedTimes);
+          }
+        } catch (cacheError) {
+          debugPrint('Failed to read booked times cache: $cacheError');
         }
-      } catch (e) {
-        debugPrint('Failed to read booked times cache: $e');
       }
 
-      return Left(NetworkFailure(e.message));
-    } on AuthException catch (e) {
-      return Left(AuthFailure(e.message));
-    } on ServerException catch (e) {
-      return Left(ServerFailure(e.message));
+      return Left(failure);
     }
   }
 }

@@ -52,8 +52,11 @@ class SpecialtyDoctorsRepositoryImpl extends BaseRepository<List<DoctorEntity>>
     String specialtyId,
   ) async {
     if (!_refreshingSpecialties.add(specialtyId)) {
-      return Left(
-        ServerFailure('Specialty doctors refresh is already running.'),
+      return const Left(
+        Failure(
+          'Specialty doctors refresh is already running.',
+          'refresh_in_progress',
+        ),
       );
     }
 
@@ -79,8 +82,7 @@ class SpecialtyDoctorsRepositoryImpl extends BaseRepository<List<DoctorEntity>>
 
       return Right(doctors);
     } catch (error) {
-      final exception = ErrorHandler.handle(error);
-      return Left(mapExceptionToFailure(exception));
+      return Left(ErrorHandler.handle(error));
     } finally {
       _refreshingSpecialties.remove(specialtyId);
     }

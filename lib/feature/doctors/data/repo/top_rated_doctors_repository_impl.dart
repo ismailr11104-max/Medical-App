@@ -51,7 +51,10 @@ class TopRatedDoctorsRepositoryImpl extends BaseRepository<List<DoctorEntity>>
   Future<Either<Failure, List<DoctorEntity>>> refreshTopRatedDoctors() async {
     if (_isRefreshing) {
       return const Left(
-        ServerFailure('Top rated doctors refresh is already running.'),
+        Failure(
+          'Top rated doctors refresh is already running.',
+          'refresh_in_progress',
+        ),
       );
     }
 
@@ -76,8 +79,7 @@ class TopRatedDoctorsRepositoryImpl extends BaseRepository<List<DoctorEntity>>
 
       return Right(doctors);
     } catch (error) {
-      final exception = ErrorHandler.handle(error);
-      return Left(mapExceptionToFailure(exception));
+      return Left(ErrorHandler.handle(error));
     } finally {
       _isRefreshing = false;
     }

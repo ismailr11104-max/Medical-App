@@ -9,26 +9,30 @@ abstract class AppException implements Exception {
       'AppException: $message${code != null ? ' (Code: $code)' : ''}';
 }
 
-class ServerException extends AppException {
-  const ServerException(super.message, [super.code]);
+class NetworkException extends AppException {
+  const NetworkException([
+    String message = 'No internet connection. Please check your network.',
+  ]) : super(message, 'network_error');
 }
 
 class AuthException extends AppException {
   const AuthException(super.message, [super.code]);
 }
 
-class ValidationException extends AppException {
-  const ValidationException(super.message, [super.code]);
-}
-
-class NetworkException extends AppException {
-  const NetworkException(super.message, [super.code]);
+class ServerException extends AppException {
+  const ServerException([
+    super.message = 'Something went wrong on our server. Please try again.',
+    super.code,
+  ]);
 }
 
 class CacheException extends AppException {
-  const CacheException(super.message, [super.code]);
+  const CacheException([
+    super.message = 'Failed to access local data.',
+    super.code,
+  ]);
 }
 
-class ParsingException extends AppException {
-  const ParsingException(super.message, [super.code]);
+class ValidationException extends AppException {
+  const ValidationException(super.message, [super.code]);
 }
