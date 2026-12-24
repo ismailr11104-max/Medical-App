@@ -43,6 +43,11 @@ Medical App provides patients with a complete healthcare experience, allowing th
   <img src="assets/images/chat_with_doctor_screenshots.jpg" width="210" alt="Chat"/>
 </p>
 
+### 📅 Appointment Booking
+<p align="center">
+  <img src="assets/images/schedule_screenshots.jpg" width="210" alt="Appointment Booking"/>
+</p>
+
 ### 👤 Profile & Logout
 <p align="center">
   <img src="assets/images/profile_screenshots.jpg" width="210" alt="Profile"/>
