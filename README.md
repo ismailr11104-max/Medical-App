@@ -1,20 +1,79 @@
 # 🏥 Medical App – Healthcare & Doctor Booking
 
-A modern healthcare mobile application built with **Flutter and Supabase**, designed to connect patients with doctors, simplify appointment booking, and provide real-time communication.
+A modern healthcare mobile application built with **Flutter and Supabase**, designed to connect
+patients with doctors, simplify appointment booking, and provide real-time communication.
 
-The application follows **Clean Architecture** principles, with a scalable and maintainable codebase, centralized dependency injection, and reactive state management.
+The application follows **Clean Architecture** principles, with a scalable and maintainable
+codebase, centralized dependency injection, and reactive state management.
 
 ---
 
 ## 📱 About The Project
 
-Medical App is a healthcare application that allows patients to explore medical specialties, discover doctors, view doctor profiles, book appointments, manage their bookings, and communicate through chat.
+Medical App is a healthcare application that allows patients to explore medical specialties,
+discover doctors, view doctor profiles, book appointments, manage their bookings, and communicate
+through chat.
 
-The main goal is to provide a simple and organized healthcare experience while maintaining clean, reusable, and testable code.
+The main goal is to provide a simple and organized healthcare experience while maintaining clean,
+reusable, and testable code.
+
+---
+
+## 📸 App Screenshots
+
+Explore the user interface and experience of Medical App.
+
+### 🚀 Splash & Onboarding
+
+<p align="center">
+  <img src="assets/images/splash_screen.png" width="210" alt="Splash Screen"/>
+  <img src="assets/images/onboarding_screenshots.png" width="210" alt="Onboarding 1"/>
+  <img src="assets/images/onboarding_screenshots2.png" width="210" alt="Onboarding 2"/>
+  <img src="assets/images/onboarding_screenshots3.png" width="210" alt="Onboarding 3"/>
+</p>
+
+### 🔐 Authentication & Password Recovery
+
+<p align="center">
+  <img src="assets/images/login_screenshots.jpg" width="210" alt="Login Screen"/>
+  <img src="assets/images/login _wrong_password.jpg" width="210" alt="Login Validation"/>
+  <img src="assets/images/sign_up_screenshots.jpg" width="210" alt="Sign Up Screen"/>
+</p>
+
+<p align="center">
+  <img src="assets/images/reset_password.png" width="210" alt="Forgot Password"/>
+  <img src="assets/images/reset_verify_code.png" width="210" alt="Verification Code"/>
+  <img src="assets/images/create_new_password.png" width="210" alt="Create New Password"/>
+</p>
+
+### 🏠 Home & Doctors
+
+<p align="center">
+  <img src="assets/images/home_screenshots.jpg" width="210" alt="Home Screen"/>
+  <img src="assets/images/top_doctor_screenshots.jpg" width="210" alt="Top Doctors"/>
+  <img src="assets/images/doctor_detail_screenshots.jpg" width="210" alt="Doctor Details & Booking"/>
+</p>
+
+### 💬 Chat & Conversations
+
+<p align="center">
+  <img src="assets/images/conversations_history_screenshots.jpg" width="210" alt="Messages List"/>
+  <img src="assets/images/chat_with_doctor_screenshots.jpg" width="210" alt="Chat Conversation"/>
+</p>
+
+### 👤 Profile & Logout
+
+<p align="center">
+  <img src="assets/images/profile_screenshots.jpg" width="210" alt="User Profile"/>
+  <img src="assets/images/log_out_screenshots.jpg" width="210" alt="Logout Confirmation"/>
+</p>
+
+---
 
 ## ✨ Features
 
 ### 🔐 Authentication & User Management
+
 - User registration and login.
 - Supabase Authentication integration.
 - Google Sign-In integration.
@@ -24,6 +83,7 @@ The main goal is to provide a simple and organized healthcare experience while m
 - Centralized authentication error handling.
 
 ### 👤 User Profile
+
 - View and manage personal information.
 - Edit profile details.
 - Update profile picture.
@@ -37,6 +97,7 @@ The main goal is to provide a simple and organized healthcare experience while m
     - Blood type.
 
 ### 🩺 Doctors & Medical Specialties
+
 - Browse available medical specialties.
 - Explore doctors by specialty.
 - View doctor information and profiles.
@@ -46,6 +107,7 @@ The main goal is to provide a simple and organized healthcare experience while m
 - Direct Supabase data integration.
 
 ### 📅 Appointment Booking
+
 - Book appointments with doctors.
 - Select an appointment date.
 - Select an available time slot.
@@ -59,6 +121,7 @@ The main goal is to provide a simple and organized healthcare experience while m
 - Supabase RPC integration for retrieving booked time slots.
 
 ### 💬 Real-Time Chat
+
 - Patient-to-doctor conversations.
 - Send and receive messages.
 - Retrieve conversation history.
@@ -67,15 +130,18 @@ The main goal is to provide a simple and organized healthcare experience while m
 - Stream-based message handling.
 - Subscription management.
 
-**Note:** The chat system is designed around the patient authentication model. Doctor accounts are not currently part of the authentication system.
+**Note:** The chat system is designed around the patient authentication model. Doctor accounts are
+not currently part of the authentication system.
 
 ### 💾 Local Data Storage
+
 - SQLite local database integration.
 - Local data persistence.
 - Structured local database management.
 - Support for storing application data locally.
 
 ### ⚠️ Error Handling
+
 - Centralized error handling.
 - Custom application exceptions.
 - Network error handling.
@@ -90,46 +156,46 @@ The main goal is to provide a simple and organized healthcare experience while m
 
 ### Core Technologies
 
-| Technology | Purpose |
-|---|---|
-| Flutter | Cross-platform UI development |
-| Dart | Programming language |
-| Supabase | Backend as a Service |
-| PostgreSQL | Relational database |
-| Supabase Auth | Authentication |
-| Supabase Storage | Image storage |
-| Supabase Realtime | Real-time communication |
-| SQLite | Local database |
+| Technology        | Purpose                       |
+|-------------------|-------------------------------|
+| Flutter           | Cross-platform UI development |
+| Dart              | Programming language          |
+| Supabase          | Backend as a Service          |
+| PostgreSQL        | Relational database           |
+| Supabase Auth     | Authentication                |
+| Supabase Storage  | Image storage                 |
+| Supabase Realtime | Real-time communication       |
+| SQLite            | Local database                |
 
 ### State Management & Architecture
 
-| Package | Purpose |
-|---|---|
-| flutter_bloc | State management |
-| Cubit | Lightweight state management |
-| Equatable | State comparison |
-| get_it | Dependency injection |
-| dartz | Functional programming and Either |
+| Package      | Purpose                           |
+|--------------|-----------------------------------|
+| flutter_bloc | State management                  |
+| Cubit        | Lightweight state management      |
+| Equatable    | State comparison                  |
+| get_it       | Dependency injection              |
+| dartz        | Functional programming and Either |
 
 ### Backend & Data Management
 
-| Package | Purpose |
-|---|---|
-| supabase_flutter | Supabase integration |
-| flutter_dotenv | Environment configuration |
-| google_sign_in | Google authentication |
+| Package          | Purpose                   |
+|------------------|---------------------------|
+| supabase_flutter | Supabase integration      |
+| flutter_dotenv   | Environment configuration |
+| google_sign_in   | Google authentication     |
 
 ### Local Storage & Media
 
-| Package | Purpose |
-|---|---|
-| sqflite | SQLite database |
-| path | Database path management |
-| path_provider | Application storage directories |
-| image_picker | Image selection |
-| cached_network_image | Network image loading |
-| flutter_svg | SVG rendering |
-| shared_preferences | Local key-value preferences |
+| Package              | Purpose                         |
+|----------------------|---------------------------------|
+| sqflite              | SQLite database                 |
+| path                 | Database path management        |
+| path_provider        | Application storage directories |
+| image_picker         | Image selection                 |
+| cached_network_image | Network image loading           |
+| flutter_svg          | SVG rendering                   |
+| shared_preferences   | Local key-value preferences     |
 
 ---
 
@@ -138,6 +204,7 @@ The main goal is to provide a simple and organized healthcare experience while m
 The application follows **Clean Architecture**, separating the codebase into three main layers:
 
 ### 1. Data Layer
+
 Responsible for external data sources and data management.
 
 - Models.
@@ -147,6 +214,7 @@ Responsible for external data sources and data management.
 - API and database communication.
 
 ### 2. Domain Layer
+
 Contains the core business logic and application rules.
 
 - Entities.
@@ -155,6 +223,7 @@ Contains the core business logic and application rules.
 - Business Logic.
 
 ### 3. Presentation Layer
+
 Responsible for the user interface and state management.
 
 - Screens and Views.
@@ -243,7 +312,8 @@ lib/
 └── app.dart
 ```
 
-*Note: This is a representative structure; individual files and feature names may vary in the current repository.*
+*Note: This is a representative structure; individual files and feature names may vary in the
+current repository.*
 
 ---
 
@@ -251,16 +321,16 @@ lib/
 
 The backend uses Supabase with PostgreSQL.
 
-Main database tables include:
+### Main Database Tables
 
-| Table | Description |
-|---|---|
-| profiles | Patient profile information |
-| medical_specialties | Medical specialties |
-| doctors | Doctor information |
-| appointments | Patient appointment records |
-| conversations | Chat conversations |
-| messages | Chat messages |
+| Table               | Description                 |
+|---------------------|-----------------------------|
+| profiles            | Patient profile information |
+| medical_specialties | Medical specialties         |
+| doctors             | Doctor information          |
+| appointments        | Patient appointment records |
+| conversations       | Chat conversations          |
+| messages            | Chat messages               |
 
 ### Database Relationships
 
@@ -340,7 +410,8 @@ This reduces tight coupling and makes the application easier to maintain and tes
 
 ## ⚠️ Error Handling Strategy
 
-A centralized error-handling approach is used to convert technical exceptions into application failures.
+A centralized error-handling approach is used to convert technical exceptions into application
+failures.
 
 Supported error categories include:
 
@@ -359,7 +430,8 @@ Example:
 Either<Failure, T>
 ```
 
-This allows the application to handle errors explicitly without relying on uncaught exceptions throughout the presentation layer.
+This allows the application to handle errors explicitly without relying on uncaught exceptions
+throughout the presentation layer.
 
 ---
 
@@ -374,7 +446,8 @@ Security considerations include:
 - Restricted access to user-specific data.
 - Secure handling of authenticated sessions.
 
-**Important:** Never commit your `.env` file or private service-role keys to GitHub. Only use the Supabase public/publishable client key in the Flutter application.
+**Important:** Never commit your `.env` file or private service-role keys to GitHub. Only use the
+Supabase public/publishable client key in the Flutter application.
 
 ---
 
@@ -470,7 +543,7 @@ This project was developed to strengthen practical skills in:
 ---
 
 ## 👨‍💻 Developer
-![img.png](img.png)
+
 **Ismail AbuShnanb**
 
 Flutter Developer | Mobile App Developer
@@ -483,5 +556,3 @@ Flutter Developer | Mobile App Developer
 ## 📄 License
 
 This project is developed for educational and portfolio purposes.
-
-
