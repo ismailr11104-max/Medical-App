@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:dartz/dartz.dart';
 import 'package:flutter/foundation.dart';
-import 'package:medical_app/core/error/exceptions.dart';
+import 'package:medical_app/core/error/error_handler.dart';
 import 'package:medical_app/core/error/failures.dart';
 import 'package:medical_app/feature/chat/data/data_sources/local/messages_local_data_source.dart';
 import 'package:medical_app/feature/chat/data/data_sources/remote/messages_remote_data_source.dart';
@@ -79,10 +79,8 @@ class MessagesRepositoryImpl implements MessagesRepository {
       }
 
       return Right(messages);
-    } on AppException catch (e) {
-      return Left(mapExceptionToFailure(e));
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(ErrorHandler.handle(e));
     }
   }
 
@@ -106,12 +104,10 @@ class MessagesRepositoryImpl implements MessagesRepository {
       }
 
       return Right(result);
-    } on AppException catch (e) {
-      return Left(mapExceptionToFailure(e));
     } on ArgumentError catch (e) {
-      return Left(ValidationFailure(e.message.toString()));
+      return Left(Failure(e.message.toString(), 'validation_error'));
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(ErrorHandler.handle(e));
     }
   }
 
@@ -137,11 +133,7 @@ class MessagesRepositoryImpl implements MessagesRepository {
               sink.add(Right(message));
             },
             handleError: (error, stackTrace, sink) {
-              if (error is AppException) {
-                sink.add(Left(mapExceptionToFailure(error)));
-              } else {
-                sink.add(Left(ServerFailure('Unexpected error: $error')));
-              }
+              sink.add(Left(ErrorHandler.handle(error)));
             },
           ),
         );

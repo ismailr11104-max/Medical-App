@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:dartz/dartz.dart';
 import 'package:flutter/foundation.dart';
-import 'package:medical_app/core/error/exceptions.dart';
+import 'package:medical_app/core/error/error_handler.dart';
 import 'package:medical_app/core/error/failures.dart';
 import 'package:medical_app/core/repositories/base_repository.dart';
 import 'package:medical_app/feature/chat/data/data_sources/local/conversations_local_data_source.dart';
@@ -89,10 +89,8 @@ class ConversationsRepositoryImpl
       emit(conversations);
 
       return Right(conversations);
-    } on AppException catch (e) {
-      return Left(mapExceptionToFailure(e));
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(ErrorHandler.handle(e));
     }
   }
 
@@ -135,10 +133,8 @@ class ConversationsRepositoryImpl
       emit(conversations);
 
       return Right(conversation);
-    } on AppException catch (e) {
-      return Left(mapExceptionToFailure(e));
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(ErrorHandler.handle(e));
     }
   }
 }
