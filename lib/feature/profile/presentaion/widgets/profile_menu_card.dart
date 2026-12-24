@@ -92,7 +92,7 @@ class _ProfileMenuTile extends StatelessWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       leading: CircleAvatar(
         radius: 21,
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.background,
         child: Icon(icon, color: iconColor, size: 20),
       ),
       title: Text(

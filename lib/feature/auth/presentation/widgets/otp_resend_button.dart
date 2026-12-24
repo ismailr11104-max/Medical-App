@@ -62,7 +62,9 @@ class _OtpResendButtonState extends State<OtpResendButton> {
 
     return TextButton(
       style: TextButton.styleFrom(
-        foregroundColor: canResend ? AppColors.primary : Colors.grey,
+        foregroundColor: canResend
+            ? AppColors.primary
+            : AppColors.textSecondary,
       ),
       onPressed: canResend ? _handlePressed : null,
       child: Text(label),

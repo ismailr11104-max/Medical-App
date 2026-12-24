@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:medical_app/core/utils/app_colors.dart';
+import 'package:medical_app/core/utils/app_text_styles.dart';
 import 'package:medical_app/core/widgets/custom_network_image.dart';
-
-import '../../../../core/utils/app_colors.dart';
-import '../../../../core/utils/app_text_styles.dart';
 
 class DoctorCard extends StatelessWidget {
   final String name;
@@ -30,7 +29,7 @@ class DoctorCard extends StatelessWidget {
         width: 145,
         padding: const EdgeInsets.all(9),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.background,
           borderRadius: BorderRadius.circular(13),
           border: Border.all(color: AppColors.border),
         ),

@@ -26,7 +26,7 @@ class OnboardingPageItem extends StatelessWidget {
             margin: const EdgeInsets.symmetric(horizontal: 16),
             padding: const EdgeInsets.fromLTRB(24, 36, 24, 24),
             decoration: const BoxDecoration(
-              color: Color(0xFFF5F7FF),
+              color: AppColors.surface,
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(24),
                 topRight: Radius.circular(24),

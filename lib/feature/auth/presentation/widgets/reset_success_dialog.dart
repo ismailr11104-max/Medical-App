@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:medical_app/core/utils/app_colors.dart';
+import 'package:medical_app/core/utils/app_text_styles.dart';
 import 'package:medical_app/core/widgets/custom_button.dart';
 
 class ResetSuccessDialog extends StatelessWidget {
@@ -9,7 +11,7 @@ class ResetSuccessDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -20,33 +22,31 @@ class ResetSuccessDialog extends StatelessWidget {
               width: 80,
               height: 80,
               decoration: const BoxDecoration(
-                color: Color(0xFFE8F8EE),
+                color: AppColors.lightPrimary,
                 shape: BoxShape.circle,
               ),
               child: const Icon(
                 Icons.check_circle,
-                color: Colors.green,
+                color: AppColors.primary,
                 size: 48,
               ),
             ),
-
             const SizedBox(height: 24),
-
-            const Text(
+            Text(
               'Password Changed!',
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+              style: AppTextStyles.bold22.copyWith(
+                color: AppColors.textPrimary,
+              ),
             ),
-
             const SizedBox(height: 12),
-
-            const Text(
+            Text(
               'Your password has been changed successfully. You can now log in with your new password.',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 15),
+              style: AppTextStyles.regular15.copyWith(
+                color: AppColors.textSecondary,
+              ),
             ),
-
             const SizedBox(height: 24),
-
             CustomButton(text: 'Back to Login', onPressed: onLoginPressed),
           ],
         ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:medical_app/core/utils/app_colors.dart';
+import 'package:medical_app/core/utils/app_text_styles.dart';
 import 'package:medical_app/feature/chat/domain/entities/message_entity.dart';
 import 'package:medical_app/feature/chat/presentaion/widgets/chat_details/message_time.dart';
 
@@ -17,11 +18,9 @@ class MessageBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final backgroundColor = isPatient
-        ? AppColors.primary
-        : const Color(0xFFF1F5F5);
+    final backgroundColor = isPatient ? AppColors.primary : AppColors.surface;
 
-    final textColor = isPatient ? Colors.white : AppColors.textPrimary;
+    final textColor = isPatient ? AppColors.background : AppColors.textPrimary;
 
     return Align(
       alignment: isPatient ? Alignment.centerRight : Alignment.centerLeft,
@@ -48,10 +47,12 @@ class MessageBubble extends StatelessWidget {
               ),
               child: Text(
                 message.message,
-                style: TextStyle(color: textColor, fontSize: 14, height: 1.5),
+                style: AppTextStyles.regular14.copyWith(
+                  color: textColor,
+                  height: 1.5,
+                ),
               ),
             ),
-
             if (showTime) ...[
               const SizedBox(height: 5),
               MessageTime(dateTime: message.createdAt, isPatient: isPatient),

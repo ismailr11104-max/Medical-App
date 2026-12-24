@@ -31,9 +31,7 @@ class DoctorDetailsViewCubit extends StatelessWidget {
     return BlocBuilder<DoctorDetailsCubit, DoctorDetailsState>(
       builder: (context, state) {
         if (state is DoctorDetailsLoading) {
-          return const Center(
-            child: CircularProgressIndicator(color: Color(0xFF199A8E)),
-          );
+          return const Center(child: CircularProgressIndicator());
         }
 
         if (state is DoctorDetailsError) {

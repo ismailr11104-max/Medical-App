@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:medical_app/core/utils/app_colors.dart';
 import 'package:medical_app/core/utils/app_images.dart';
+import 'package:medical_app/core/utils/app_text_styles.dart';
 import 'package:medical_app/core/utils/app_validators.dart';
 import 'package:medical_app/core/widgets/custom_button.dart';
 import 'package:medical_app/core/widgets/custom_text_field.dart';
@@ -77,12 +79,10 @@ class _SignInBodyState extends State<SignInBody> {
                   Navigator.of(context)
                       .pushNamed(ResetPasswordView.resetPasswordRoute);
                 },
-                child: const Text(
+                child: Text(
                   'Forgot Password?',
-                  style: TextStyle(
-                    color: Color(0xFF199A8E),
-                    fontSize: 13,
-                    fontWeight: FontWeight.w500,
+                  style: AppTextStyles.medium13.copyWith(
+                    color: AppColors.primary,
                   ),
                 ),
               ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:medical_app/core/utils/app_colors.dart';
+import 'package:medical_app/core/utils/app_text_styles.dart';
 import 'package:medical_app/core/widgets/custom_avatar.dart';
 
 class ConversationAvatar extends StatelessWidget {
@@ -15,11 +16,7 @@ class ConversationAvatar extends StatelessWidget {
       radius: 25,
       child: Text(
         name.isNotEmpty ? name[0].toUpperCase() : 'D',
-        style: const TextStyle(
-          color: AppColors.primary,
-          fontWeight: FontWeight.w600,
-          fontSize: 18,
-        ),
+        style: AppTextStyles.semiBold18.copyWith(color: AppColors.primary),
       ),
     );
   }

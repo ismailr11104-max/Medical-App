@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-
-import '../../../../core/utils/app_colors.dart';
-import '../../../../core/utils/app_text_styles.dart';
+import 'package:medical_app/core/utils/app_colors.dart';
+import 'package:medical_app/core/utils/app_text_styles.dart';
 
 class CustomSearchField extends StatelessWidget {
   final ValueChanged<String>? onChanged;
@@ -20,7 +19,7 @@ class CustomSearchField extends StatelessWidget {
     return TextField(
       controller: controller,
       onChanged: onChanged,
-      style: AppTextStyles.regular13,
+      style: AppTextStyles.regular13.copyWith(color: AppColors.textPrimary),
       decoration: InputDecoration(
         hintText: hintText,
         hintStyle: AppTextStyles.regular12.copyWith(
@@ -31,21 +30,7 @@ class CustomSearchField extends StatelessWidget {
           color: AppColors.textSecondary,
           size: 21,
         ),
-        filled: true,
-        fillColor: AppColors.surface,
         contentPadding: const EdgeInsets.symmetric(vertical: 14),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(30),
-          borderSide: const BorderSide(color: AppColors.border),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(30),
-          borderSide: const BorderSide(color: AppColors.border),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(30),
-          borderSide: const BorderSide(color: AppColors.primary),
-        ),
       ),
     );
   }

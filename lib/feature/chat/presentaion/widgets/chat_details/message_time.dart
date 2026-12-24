@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:medical_app/core/utils/app_colors.dart';
+import 'package:medical_app/core/utils/app_text_styles.dart';
 
 class MessageTime extends StatelessWidget {
   final DateTime dateTime;
@@ -16,7 +17,7 @@ class MessageTime extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       DateFormat('hh:mm a').format(dateTime.toLocal()),
-      style: const TextStyle(fontSize: 10, color: AppColors.textSecondary),
+      style: AppTextStyles.regular10.copyWith(color: AppColors.textSecondary),
     );
   }
 }

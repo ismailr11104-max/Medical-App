@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:medical_app/core/utils/app_colors.dart';
+import 'package:medical_app/core/utils/app_text_styles.dart';
 import 'package:medical_app/core/widgets/custom_button.dart';
 import 'package:medical_app/feature/booking/domain/entities/appointment_entity.dart';
 import 'package:medical_app/feature/booking/presentation/cubit/my_appointments/my_appointments_cubit.dart';
@@ -47,9 +49,11 @@ class AppointmentActions extends StatelessWidget {
                   appointment.id,
                 );
               },
-              child: const Text(
+              child: Text(
                 'Yes, Cancel',
-                style: TextStyle(color: Colors.red),
+                style: AppTextStyles.semiBold14.copyWith(
+                  color: AppColors.error,
+                ),
               ),
             ),
           ],

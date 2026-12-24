@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:medical_app/core/utils/app_colors.dart';
+import 'package:medical_app/core/utils/app_text_styles.dart';
 import 'package:medical_app/core/utils/date_formatter.dart';
 import 'package:medical_app/feature/booking/domain/entities/appointment_entity.dart';
 
@@ -25,8 +26,7 @@ class AppointmentInfo extends StatelessWidget {
                     doctor?.fullName ?? 'Doctor',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 16,
+                    style: AppTextStyles.semiBold16.copyWith(
                       fontWeight: FontWeight.w700,
                       color: AppColors.textPrimary,
                     ),
@@ -36,8 +36,7 @@ class AppointmentInfo extends StatelessWidget {
                     doctor?.jobTitle ?? 'Medical Specialist',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 12,
+                    style: AppTextStyles.regular12.copyWith(
                       color: AppColors.textSecondary,
                     ),
                   ),
@@ -48,9 +47,7 @@ class AppointmentInfo extends StatelessWidget {
             _buildDoctorImage(doctor?.avatarUrl),
           ],
         ),
-
         const SizedBox(height: 18),
-
         Wrap(
           spacing: 12,
           runSpacing: 8,
@@ -75,14 +72,12 @@ class AppointmentInfo extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 14, color: const Color(0xFF555555)),
+        Icon(icon, size: 14, color: AppColors.textSecondary),
         const SizedBox(width: 5),
         Text(
           value,
-          style: const TextStyle(
-            fontSize: 10,
-            fontWeight: FontWeight.w500,
-            color: Color(0xFF555555),
+          style: AppTextStyles.medium10.copyWith(
+            color: AppColors.textSecondary,
           ),
         ),
       ],
@@ -109,7 +104,7 @@ class AppointmentInfo extends StatelessWidget {
     return Container(
       width: 42,
       height: 42,
-      color: const Color(0xFFE8F3F1),
+      color: AppColors.lightPrimary,
       alignment: Alignment.center,
       child: const Icon(
         Icons.person_outline,
@@ -125,11 +120,11 @@ class AppointmentInfo extends StatelessWidget {
 
     switch (status) {
       case 'pending':
-        statusColor = Colors.orange;
+        statusColor = AppColors.star;
         statusText = 'Pending';
         break;
       case 'confirmed':
-        statusColor = const Color(0xFF70D978);
+        statusColor = AppColors.primary;
         statusText = 'Confirmed';
         break;
       case 'completed':
@@ -137,11 +132,11 @@ class AppointmentInfo extends StatelessWidget {
         statusText = 'Completed';
         break;
       case 'canceled':
-        statusColor = Colors.red;
+        statusColor = AppColors.error;
         statusText = 'Canceled';
         break;
       default:
-        statusColor = Colors.grey;
+        statusColor = AppColors.textSecondary;
         statusText = status;
     }
 
@@ -156,7 +151,9 @@ class AppointmentInfo extends StatelessWidget {
         const SizedBox(width: 5),
         Text(
           statusText,
-          style: const TextStyle(fontSize: 10, color: Color(0xFF555555)),
+          style: AppTextStyles.regular10.copyWith(
+            color: AppColors.textSecondary,
+          ),
         ),
       ],
     );
