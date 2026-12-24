@@ -7,5 +7,5 @@ abstract class SessionRepository {
 
   Either<Failure, String?> getCurrentUserId();
 
-  Future<Either<Failure, void>> signOut();
+  Future<Either<Failure, Unit>> signOut();
 }

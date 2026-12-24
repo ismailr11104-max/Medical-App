@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:medical_app/core/entities/user_entity.dart';
-import 'package:medical_app/core/error/exceptions.dart';
+import 'package:medical_app/core/error/error_handler.dart';
 import 'package:medical_app/core/error/failures.dart';
 import 'package:medical_app/core/models/user_model.dart';
 import 'package:medical_app/feature/auth/data/data_source/session_data_source.dart';
@@ -26,13 +26,13 @@ class ProfileRepositoryImpl implements ProfileRepository {
       final currentUser = _sessionDataSource.getCurrentUser();
 
       if (currentUser == null) {
-        return Left(AuthFailure('User not authenticated'));
+        return const Left(Failure('User not authenticated', 'unauthenticated'));
       }
 
       final response = await _remoteDataSource.getProfile(currentUser.id);
 
       if (response == null) {
-        return Left(ServerFailure('Profile not found'));
+        return const Left(Failure('Profile not found', 'not_found'));
       }
 
       final profile = UserModel.fromJson(response);
@@ -51,12 +51,8 @@ class ProfileRepositoryImpl implements ProfileRepository {
           createdAt: profile.createdAt,
         ),
       );
-    } on NetworkException catch (e) {
-      return Left(NetworkFailure(e.message));
-    } on ServerException catch (e) {
-      return Left(ServerFailure(e.message));
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(ErrorHandler.handle(e));
     }
   }
 
@@ -68,7 +64,7 @@ class ProfileRepositoryImpl implements ProfileRepository {
       final currentUser = _sessionDataSource.getCurrentUser();
 
       if (currentUser == null) {
-        return Left(AuthFailure('User not authenticated'));
+        return const Left(Failure('User not authenticated', 'unauthenticated'));
       }
 
       final response = await _remoteDataSource.updateProfile(
@@ -98,12 +94,8 @@ class ProfileRepositoryImpl implements ProfileRepository {
           createdAt: profile.createdAt,
         ),
       );
-    } on NetworkException catch (e) {
-      return Left(NetworkFailure(e.message));
-    } on ServerException catch (e) {
-      return Left(ServerFailure(e.message));
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(ErrorHandler.handle(e));
     }
   }
 
@@ -115,7 +107,7 @@ class ProfileRepositoryImpl implements ProfileRepository {
       final currentUser = _sessionDataSource.getCurrentUser();
 
       if (currentUser == null) {
-        return Left(AuthFailure('User not authenticated'));
+        return const Left(Failure('User not authenticated', 'unauthenticated'));
       }
 
       final imageUrl = await _storageDataSource.uploadProfileImage(
@@ -145,12 +137,8 @@ class ProfileRepositoryImpl implements ProfileRepository {
           createdAt: profile.createdAt,
         ),
       );
-    } on NetworkException catch (e) {
-      return Left(NetworkFailure(e.message));
-    } on ServerException catch (e) {
-      return Left(ServerFailure(e.message));
     } catch (e) {
-      return Left(ServerFailure(e.toString()));
+      return Left(ErrorHandler.handle(e));
     }
   }
 }
