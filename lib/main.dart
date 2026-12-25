@@ -33,7 +33,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      title: 'Medical App',
       theme: AppTheme.lightTheme,
       debugShowCheckedModeBanner: false,
       locale: DevicePreview.locale(context),
